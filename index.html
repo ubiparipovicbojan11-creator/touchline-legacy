@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="sr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Touchline Legacy</title>
+<style>
+:root{--bg:#09121a;--side:#0e1923;--panel:#14212c;--panel2:#1b2b38;--line:#2b3d4b;--muted:#91a5b5;--text:#eaf1f6;--green:#69db91;--gold:#e7c46d;--red:#e47b7b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 Segoe UI,Arial,sans-serif}button,select,input{font:inherit}button{cursor:pointer;border:1px solid var(--line);background:#213442;color:var(--text);border-radius:7px;padding:9px 13px}button:hover{border-color:var(--green)}button.primary{background:var(--green);color:#092015;border:0;font-weight:800}button.active{border-color:var(--green);color:var(--green);background:#183427}select,input{background:#0c1720;color:var(--text);border:1px solid var(--line);border-radius:7px;padding:9px}.app{min-height:100vh;display:grid;grid-template-columns:220px 1fr;grid-template-rows:60px 1fr}.top{grid-column:1/-1;background:#0d1720;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 20px;position:sticky;top:0;z-index:5}.brand{font-weight:900;letter-spacing:1.5px}.brand span{color:var(--green)}.topright{display:flex;gap:13px;align-items:center;color:var(--muted);font-size:11px}.side{background:var(--side);border-right:1px solid var(--line);padding:13px 10px}.club{background:linear-gradient(135deg,#203a4b,#15232e);padding:12px;border-radius:9px;border:1px solid #385267;margin-bottom:12px}.crest{float:left;width:35px;height:35px;border-radius:50%;background:#d9f7e4;color:#143d28;display:grid;place-items:center;font-weight:900;margin-right:9px}.club b{display:block;padding-top:2px}.club small{color:#a7bac8}.navlabel{font-size:9px;color:#698093;font-weight:900;letter-spacing:1.5px;padding:10px}.nav button{display:flex;width:100%;gap:10px;text-align:left;background:transparent;border:0;color:#b4c3ce;padding:10px;border-radius:7px}.nav button.active{background:#1b352a;color:#a4f2bc}.nav button span:first-child{width:18px;text-align:center}.main{padding:22px;max-width:1500px;width:100%;margin:auto}.head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:18px}.eyebrow{font-size:10px;color:var(--green);font-weight:900;letter-spacing:1.7px}.head h1{font-size:26px;margin:3px 0}.muted{color:var(--muted)}.small{font-size:11px}.grid{display:grid;gap:13px}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:15px;min-width:0}.card h3{font-size:13px;margin:0 0 11px;color:#cad7e0}.metric{font-size:24px;font-weight:900;margin:3px 0}.label{font-size:10px;color:var(--muted)}.section{display:flex;justify-content:space-between;align-items:center;margin:19px 0 9px}.section h2{font-size:15px;margin:0}.pill{display:inline-block;padding:3px 8px;border-radius:20px;background:#203b2d;color:#9af0b6;font-size:10px;font-weight:800}.gold{background:#3b3421;color:var(--gold)}.red{background:#44282b;color:#f1a0a0}.row{display:flex;align-items:center;justify-content:space-between;gap:9px}.table{width:100%;border-collapse:collapse;font-size:12px}.table th{text-align:left;color:#8da2b2;font-size:10px;padding:9px 6px;border-bottom:1px solid var(--line)}.table td{padding:9px 6px;border-bottom:1px solid #253541}.table tr:last-child td{border:0}.table tr.me{background:#193327}.num{text-align:center;font-variant-numeric:tabular-nums}.fixture{display:grid;grid-template-columns:1fr 75px 1fr;align-items:center;padding:10px 3px;border-bottom:1px solid #263743}.fixture:last-child{border:0}.right{text-align:right}.score{text-align:center;font-weight:900;font-size:16px}.score small{display:block;color:var(--muted);font-size:9px;font-weight:500}.formrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.player{display:grid;grid-template-columns:1fr 55px 50px 70px 80px;gap:8px;padding:9px 4px;border-bottom:1px solid #263743;align-items:center}.rating{color:var(--green);font-weight:900;text-align:center}.pos{color:#9bb0bf;font-size:10px}.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-bottom:14px}.tabs button{background:transparent;border:0;border-radius:0;color:var(--muted)}.tabs button.active{color:var(--green);border-bottom:2px solid var(--green)}.matchhero{background:linear-gradient(120deg,#1c3545,#101b26);border:1px solid #365064;border-radius:12px;padding:18px;text-align:center}.matchscore{font-size:44px;font-weight:900;letter-spacing:4px}.matchscreen{position:relative;background:#0a1118;border:1px solid var(--line);border-radius:10px;overflow:hidden;min-height:330px}.matchscreen canvas{display:block;width:100%;height:100%;min-height:330px}.event-scene{position:absolute;inset:0;z-index:4;display:none;align-items:center;justify-content:center;text-align:center;background:linear-gradient(135deg,#07131eeF,#163c2eeF);padding:22px;pointer-events:auto}.event-scene.show{display:flex;animation:sceneIn .22s ease-out}.event-scene .scene-card{max-width:520px;border:1px solid #ffffff55;background:#08151ddd;border-radius:14px;padding:22px 30px;box-shadow:0 18px 50px #0009}.event-scene .scene-type{font-size:11px;letter-spacing:3px;color:#8ee9ad;font-weight:900}.event-scene .scene-title{font-size:clamp(25px,5vw,44px);font-weight:1000;margin:8px 0}.event-scene .scene-detail{color:#c5d5ce;font-size:13px}.scene-replay{margin-top:15px;background:#8fe7aa;color:#092316;border:0;font-weight:900;padding:10px 16px;border-radius:8px}.scene-replay:disabled{opacity:.4}@keyframes sceneIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}.matchhud{position:absolute;top:10px;left:50%;transform:translateX(-50%);background:#07111ddd;padding:8px 16px;border:1px solid #ffffff30;border-radius:8px;font-weight:900;white-space:nowrap;z-index:2}.camera{position:absolute;right:10px;top:10px;z-index:3;display:flex;gap:5px}.camera button{font-size:10px;padding:7px;background:#0a1620dd}.commentary{height:210px;overflow:auto;background:#0b151d;border:1px solid var(--line);border-radius:8px;padding:10px;font-size:12px}.commentary p{margin:0;padding:6px 0;border-bottom:1px solid #1d2b35}.commentary .goal{color:var(--green);font-weight:900}.pitch{position:relative;background:repeating-linear-gradient(90deg,#1c683e 0 10%,#1a6039 10% 20%);height:410px;max-width:540px;margin:auto;border:3px solid #dce9dd}.pitch:before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:2px solid white}.pitch:after{content:"";position:absolute;left:50%;top:50%;width:90px;height:90px;border:2px solid white;border-radius:50%;transform:translate(-50%,-50%)}.dot{position:absolute;transform:translate(-50%,-50%);width:27px;height:27px;border-radius:50%;background:#f2f5f2;color:#123b25;border:2px solid white;display:grid;place-items:center;font-size:8px;font-weight:900;z-index:2}.dot.gk{background:#f2d26b;color:#352a0a}.toast{position:fixed;right:18px;bottom:18px;background:#dff9e8;color:#092b17;border-radius:8px;padding:12px 17px;font-weight:800;display:none;z-index:10}.empty{text-align:center;color:var(--muted);padding:30px}.clubgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.clubtile{background:#172631;border:1px solid var(--line);border-radius:8px;padding:12px}.clubtile b{display:block;margin:7px 0}.clubtile small{color:var(--muted)}.money{color:var(--green);font-weight:800}.modal{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;z-index:20;padding:15px}.modal .box{width:min(650px,96vw);max-height:90vh;overflow:auto;background:#14222d;border:1px solid #405667;border-radius:12px;padding:20px}.bar{height:7px;background:#283b48;border-radius:10px;overflow:hidden}.bar i{display:block;height:100%;background:var(--green)}@media(max-width:900px){.app{grid-template-columns:62px 1fr}.side{padding:10px 5px}.club{text-align:center;padding:7px}.crest{float:none;margin:0 auto 5px}.club b,.club small,.navlabel,.nav button span:not(:first-child){display:none}.nav button{justify-content:center;padding:12px 3px}.g4{grid-template-columns:repeat(2,1fr)}}@media(max-width:620px){.main{padding:13px}.g3,.g2{grid-template-columns:1fr}.head h1{font-size:21px}.topright span{display:none}.clubgrid{grid-template-columns:repeat(2,1fr)}}
+
+.main-menu{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;overflow:auto;padding:28px;background:radial-gradient(ellipse at 68% 28%,#24513f 0%,#10251f 27%,#07121b 66%,#050b11 100%);color:#edf5f1}
+.main-menu:before{content:"";position:absolute;inset:0;opacity:.18;background:linear-gradient(180deg,transparent 55%,#020608 100%),repeating-linear-gradient(90deg,transparent 0 8%,#a9d6b5 8.1% 8.25%,transparent 8.35% 16%)}
+.menu-shell{position:relative;width:min(1120px,100%);display:grid;grid-template-columns:1.15fr .85fr;gap:38px;align-items:center}
+.menu-kicker{font-size:11px;letter-spacing:4px;color:#85e2a5;font-weight:900}
+.menu-logo{font-size:clamp(44px,7vw,82px);line-height:.92;font-weight:1000;letter-spacing:-3px;margin:18px 0 20px;text-shadow:0 8px 35px #0008}
+.menu-logo span{display:block;color:#7be3a0}
+.menu-sub{max-width:490px;color:#b5c7c2;font-size:16px;line-height:1.7}
+.menu-version{margin-top:48px;color:#668078;font-size:10px;letter-spacing:2px}
+.menu-panel{background:linear-gradient(145deg,#142a2bF2,#0b1922F2);border:1px solid #7fc99a44;border-radius:18px;padding:26px;box-shadow:0 25px 90px #0009;backdrop-filter:blur(12px)}
+.menu-panel h2{margin:0 0 7px;font-size:22px}
+.menu-panel p{color:#91aaa1;font-size:12px;margin:0 0 22px}
+.menu-action{width:100%;padding:16px 17px;text-align:left;margin:7px 0;border-radius:10px;background:#1a3033;border:1px solid #35564b;display:flex;align-items:center;justify-content:space-between;font-weight:850;letter-spacing:.3px}
+.menu-action.primary{background:#78e0a0;color:#082115;border:0}
+.menu-action span:last-child{font-size:20px;opacity:.8}
+.menu-action:disabled{opacity:.35;cursor:not-allowed}
+.menu-footer{display:flex;justify-content:space-between;margin-top:22px;color:#627b73;font-size:10px;letter-spacing:1px}
+.menu-setup{display:none;margin-top:18px;border-top:1px solid #355047;padding-top:18px}
+.menu-setup label{display:block;color:#a7beb3;font-size:11px;margin:10px 0 5px}
+.menu-setup select{width:100%;padding:12px;background:#0b1b20;border-color:#3b5b4d}
+.menu-setup .formrow{margin-top:14px}
+.menu-back{background:transparent!important;border-color:#405b50!important;color:#b5c9bf!important}
+@media(max-width:760px){.menu-shell{grid-template-columns:1fr;gap:22px}.menu-logo{font-size:50px}.menu-version{margin-top:20px}.menu-panel{padding:20px}}
+</style>
+</head>
+<body>
+
+<div class="main-menu" id="mainMenu">
+ <div class="menu-shell">
+  <section>
+   <div class="menu-kicker">THE NEXT GENERATION OF FOOTBALL MANAGEMENT</div>
+   <div class="menu-logo">TOUCHLINE <span>LEGACY</span></div>
+   <div class="menu-sub">Build your club's future. Shape your squad, master the tactics and create a legacy that lasts beyond the final whistle.</div>
+   <div class="menu-version">PC EDITION · MANAGER CAREER · BETA BUILD</div>
+  </section>
+  <section class="menu-panel">
+   <div class="menu-kicker">MAIN MENU</div>
+   <h2>Welcome, Manager.</h2>
+   <p>Your touchline journey starts here.</p>
+   <button class="menu-action primary" id="startCareerMenuBtn" onclick="showCareerSetup()"><span>START MANAGER CAREER</span><span>→</span></button>
+   <button class="menu-action" id="loadCareerMenuBtn" onclick="loadCareerFromMenu()"><span>LOAD CAREER</span><span>↗</span></button>
+   <div class="menu-setup" id="careerSetup">
+    <h2>New Manager Career</h2>
+    <p>Choose your league and the club you want to lead.</p>
+    <label for="startLeague">SELECT LEAGUE</label>
+    <select id="startLeague" onchange="populateStartClubs()"></select>
+    <label for="startClub">SELECT CLUB</label>
+    <select id="startClub"></select>
+    <div class="formrow">
+     <button class="menu-action primary" style="flex:1" onclick="newCareer()"><span>BEGIN CAREER</span><span>→</span></button>
+     <button class="menu-action menu-back" style="width:auto" onclick="hideCareerSetup()">BACK</button>
+    </div>
+   </div>
+   <div class="menu-footer"><span>TOUCHLINE LEGACY</span><span>BUILD YOUR DYNASTY</span></div>
+  </section>
+ </div>
+</div>
+
+<div class="app" id="gameApp" style="display:none">
+<header class="top"><div class="brand">TOUCHLINE <span>LEGACY</span> <small style="font-size:9px;color:#8197a7">BETA</small></div><div class="topright"><span id="dateTop">01 JUL 2026 · SEASON 2026/27</span><span id="topClub">LIVERPOOL</span><button onclick="saveGame()">Save</button></div></header>
+<aside class="side"><div class="club"><div class="crest" id="crest">LFC</div><b id="sideClub">Liverpool</b><small id="sideLeague">Premier League</small><div style="clear:both"></div></div><div class="navlabel">CLUB</div><nav class="nav" id="nav">
+<button class="active" data-page="home"><span>▦</span><span>Dashboard</span></button><button data-page="squad"><span>♟</span><span>Squad & Contracts</span></button><button data-page="tactics"><span>⌘</span><span>Tactics</span></button><button data-page="training"><span>◎</span><span>Training & Academy</span></button><button data-page="transfers"><span>⇄</span><span>Transfers</span></button><button data-page="finances"><span>€</span><span>Finances</span></button><button data-page="fixtures"><span>▤</span><span>Fixtures</span></button><div class="navlabel">COMPETITIONS</div><button data-page="table"><span>♜</span><span>League Table</span></button><button data-page="europe"><span>★</span><span>European Cups</span></button><button data-page="world"><span>◎</span><span>World & Leagues</span></button><div class="navlabel">MANAGEMENT</div><button data-page="inbox"><span>✉</span><span>Inbox</span></button><button data-page="board"><span>⌂</span><span>Board & Club</span></button></nav><div class="small muted" style="padding:15px 8px">LOCAL TEST BUILD<br>DATABASE EDITION</div></aside>
+<main class="main" id="main"></main></div><div class="toast" id="toast"></div><div class="modal" id="modal"><div class="box" id="modalBox"></div></div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const leagueData=[
+["England","Premier League","Europe","Arsenal|Aston Villa|Bournemouth|Brentford|Brighton|Chelsea|Crystal Palace|Everton|Fulham|Liverpool|Manchester City|Manchester United|Newcastle United|Nottingham Forest|Tottenham|West Ham|Wolves|Leicester City|Ipswich Town|Southampton"],
+["Spain","LaLiga","Europe","Real Madrid|Barcelona|Atlético Madrid|Athletic Club|Real Sociedad|Villarreal|Real Betis|Sevilla|Valencia|Girona|Osasuna|Getafe|Celta Vigo|Mallorca|Rayo Vallecano|Las Palmas|Alavés|Espanyol|Leganés|Valladolid"],
+["Italy","Serie A","Europe","Inter|AC Milan|Juventus|Atalanta|Napoli|Roma|Lazio|Fiorentina|Bologna|Torino|Genoa|Monza|Udinese|Cagliari|Lecce|Verona|Parma|Como|Empoli|Venezia"],
+["Germany","Bundesliga","Europe","Bayern Munich|Bayer Leverkusen|Borussia Dortmund|RB Leipzig|Stuttgart|Eintracht Frankfurt|Hoffenheim|Heidenheim|Werder Bremen|Freiburg|Augsburg|Wolfsburg|Mainz|Borussia Mönchengladbach|Union Berlin|Bochum|St. Pauli|Holstein Kiel"],
+["France","Ligue 1","Europe","Paris Saint-Germain|Monaco|Marseille|Lille|Lyon|Nice|Lens|Rennes|Toulouse|Montpellier|Strasbourg|Nantes|Reims|Auxerre|Angers|Saint-Étienne|Le Havre|Brest"],
+["Netherlands","Eredivisie","Europe","PSV|Ajax|Feyenoord|AZ Alkmaar|Twente|Utrecht|Go Ahead Eagles|NEC|Sparta Rotterdam|Heerenveen|Fortuna Sittard|Groningen|Heracles|PEC Zwolle|Willem II|NAC Breda|Almere City|RKC Waalwijk"],
+["Portugal","Primeira Liga","Europe","Sporting CP|Benfica|Porto|Braga|Vitória SC|Moreirense|Arouca|Famalicão|Casa Pia|Farense|Rio Ave|Gil Vicente|Estoril|Boavista|Nacional|Santa Clara|AVS|Estrela Amadora"],
+["Scotland","Premiership","Europe","Celtic|Rangers|Aberdeen|Hearts|Hibernian|Dundee United|Dundee|Motherwell|St Mirren|Kilmarnock|Ross County|St Johnstone"],
+["Belgium","Pro League","Europe","Club Brugge|Anderlecht|Union SG|Genk|Antwerp|Gent|Mechelen|Standard Liège|Cercle Brugge|Charleroi|Westerlo|OH Leuven|Sint-Truiden|Kortrijk|Dender|Beerschot"],
+["Turkey","Süper Lig","Europe","Galatasaray|Fenerbahçe|Beşiktaş|Trabzonspor|Başakşehir|Sivasspor|Kasımpaşa|Rizespor|Antalyaspor|Alanyaspor|Samsunspor|Gaziantep|Kayserispor|Konyaspor|Hatayspor|Adana Demirspor|Eyüpspor|Bodrum"],
+["Austria","Bundesliga","Europe","Salzburg|Sturm Graz|LASK|Rapid Wien|Austria Wien|Hartberg|Wolfsberger AC|Austria Klagenfurt|Altach|WSG Tirol|Grazer AK|Blau-Weiß Linz"],
+["Switzerland","Super League","Europe","Young Boys|Basel|Zürich|Servette|Lugano|St Gallen|Luzern|Lausanne-Sport|Sion|Yverdon|Grasshoppers|Winterthur"],
+["Greece","Super League","Europe","Olympiacos|Panathinaikos|AEK Athens|PAOK|Aris|Asteras Tripolis|Atromitos|OFI Crete|Lamia|Panetolikos|Volos|Kifisia"],
+["Denmark","Superliga","Europe","Copenhagen|Midtjylland|Brøndby|Nordsjælland|Aarhus|Silkeborg|Randers|Viborg|Odense|Lyngby|Vejle|Sønderjyske"],
+["Norway","Eliteserien","Europe","Bodø/Glimt|Molde|Brann|Viking|Rosenborg|Lillestrøm|Tromsø|Strømsgodset|Sarpsborg 08|Haugesund|HamKam|Fredrikstad"],
+["Sweden","Allsvenskan","Europe","Malmö FF|AIK|Djurgården|Hammarby|IFK Göteborg|Elfsborg|Häcken|Norrköping|Sirius|Mjällby|Kalmar|Värnamo"],
+["Poland","Ekstraklasa","Europe","Legia Warsaw|Lech Poznań|Raków|Jagiellonia|Pogoń Szczecin|Śląsk Wrocław|Górnik Zabrze|Widzew Łódź|Cracovia|Piast Gliwice|Zagłębie Lubin|Radomiak"],
+["Czechia","First League","Europe","Sparta Prague|Slavia Prague|Viktoria Plzeň|Baník Ostrava|Slovácko|Mladá Boleslav|Sigma Olomouc|Liberec|Teplice|Bohemians 1905|Jablonec|Karviná"],
+["Croatia","HNL","Europe","Dinamo Zagreb|Hajduk Split|Rijeka|Osijek|Lokomotiva|Varaždin|Istra 1961|Gorica|Slaven Belupo|Šibenik"],
+["Serbia","SuperLiga","Europe","Crvena zvezda|Partizan|Vojvodina|TSC|Čukarički|Radnički 1923|Novi Pazar|Železničar Pančevo|Mladost Lučani|Napredak|IMT|Spartak Subotica|Radnički Niš|Tekstilac|Jedinstvo Ub|OFK Beograd"],
+["Ukraine","Premier League","Europe","Shakhtar Donetsk|Dynamo Kyiv|Dnipro-1|Zorya Luhansk|Polissya Zhytomyr|Kryvbas|Rukh Lviv|Vorskla|Oleksandriya|Kolos Kovalivka|Metalist 1925|Chornomorets"],
+["Russia","Premier League","Europe","Zenit|Krasnodar|CSKA Moscow|Spartak Moscow|Lokomotiv Moscow|Dynamo Moscow|Rostov|Rubin Kazan|Krylia Sovetov|Akhmat Grozny|Ural|Fakel"],
+["Romania","Liga I","Europe","FCSB|CFR Cluj|Rapid București|Universitatea Craiova|Dinamo București|Farul Constanța|Sepsi|UTA Arad|Hermannstadt|Petrolul|Botoșani|Oțelul"],
+["Bulgaria","First League","Europe","Ludogorets|CSKA Sofia|Levski Sofia|Lokomotiv Plovdiv|Botev Plovdiv|Cherno More|Arda|Slavia Sofia|Beroe|CSKA 1948"],
+["Hungary","NB I","Europe","Ferencváros|Puskás Akadémia|Fehérvár|Paks|Debrecen|Újpest|MTK Budapest|Diósgyőr|Zalaegerszeg|Kecskemét|Nyíregyháza|Győr"],
+["Slovakia","Super Liga","Europe","Slovan Bratislava|Spartak Trnava|DAC 1904|Žilina|Ružomberok|Trenčín|Banská Bystrica|Košice|Michalovce|Skalica|Podbrezová|Komárno"],
+["Slovenia","PrvaLiga","Europe","Maribor|Olimpija Ljubljana|Celje|Koper|Mura|Bravo|Domžale|Radomlje|Aluminij|Rogaška"],
+["Bosnia and Herzegovina","Premier League","Europe","Zrinjski|Borac Banja Luka|Sarajevo|Željezničar|Velež|Široki Brijeg|Posušje|Igman|GOŠK|Tuzla City|Sloga Doboj|Radnik Bijeljina"],
+["Ireland","Premier Division","Europe","Shamrock Rovers|Derry City|Shelbourne|St Patrick's Athletic|Bohemians|Dundalk|Sligo Rovers|Waterford|Galway United|Drogheda United"],
+["Finland","Veikkausliiga","Europe","HJK|KuPS|Ilves|SJK|Haka|VPS|Inter Turku|Oulu|Mariehamn|Lahti|Gnistan|Ekenäs"],
+["Iceland","Besta deild","Europe","Víkingur Reykjavík|Breiðablik|Valur|KR Reykjavík|FH|Stjarnan|KA|Fram|HK|Fylkir"],
+["Northern Ireland","NIFL Premiership","Europe","Linfield|Larne|Glentoran|Cliftonville|Crusaders|Coleraine|Carrick Rangers|Dungannon Swifts|Glenavon|Ballymena|Loughgall|Newry City"],
+["Wales","Cymru Premier","Europe","The New Saints|Connah's Quay|Bala Town|Caernarfon Town|Newtown|Cardiff Metropolitan|Haverfordwest|Penybont|Aberystwyth|Barry Town|Pontypridd|Colwyn Bay"],
+["Cyprus","First Division","Europe","APOEL|Omonia|Aris Limassol|Pafos|Anorthosis|Apollon Limassol|AEL Limassol|AEK Larnaca|Nea Salamis|Ethnikos Achna|Doxa Katokopias|Karmiotissa"],
+["Israel","Premier League","Europe","Maccabi Tel Aviv|Maccabi Haifa|Hapoel Be'er Sheva|Beitar Jerusalem|Hapoel Tel Aviv|Maccabi Netanya|Bnei Sakhnin|Hapoel Haifa|Ashdod|Hapoel Jerusalem|Maccabi Petah Tikva|Hapoel Hadera"],
+["Azerbaijan","Premier League","Europe","Qarabağ|Neftçi|Zira|Sabah|Sumqayıt|Turan Tovuz|Araz-Naxçıvan|Gabala|Kapaz|Səbail"],
+["Georgia","Erovnuli Liga","Europe","Dinamo Tbilisi|Dinamo Batumi|Saburtalo|Dila Gori|Torpedo Kutaisi|Samgurali|Telavi|Gagra|Samtredia|Shukura"],
+["Armenia","Premier League","Europe","Pyunik|Noah|Ararat-Armenia|Urartu|Alashkert|Ararat Yerevan|Van|West Armenia|BKMA|Shirak"],
+["Kazakhstan","Premier League","Europe","Astana|Kairat|Tobol|Ordabasy|Aktobe|Atyrau|Kyzylzhar|Zhetysu|Shakhter Karagandy|Kaisar|Okzhetpes|Turkistan"],
+["Belarus","Premier League","Europe","Dinamo Minsk|Neman Grodno|Torpedo-BelAZ|BATE Borisov|Dinamo Brest|Isloch|Slavia Mozyr|Gomel|Minsk|Naftan|Smorgon|Dnepr Mogilev"],
+["Moldova","Super Liga","Europe","Sheriff Tiraspol|Petrocub|Zimbru Chișinău|Milsami|Bălți|Dacia Buiucani|Spartanii|Florești"],
+["Albania","Kategoria Superiore","Europe","Partizani|Tirana|Egnatia|Vllaznia|Teuta|Kukësi|Skënderbeu|Laçi|Bylis|Dinamo City"],
+["Montenegro","First League","Europe","Budućnost Podgorica|Sutjeska|Dečić|Mornar|Petrovac|Jezero|Arsenal Tivat|Jedinstvo|Rudar Pljevlja|Mladost DG"],
+["North Macedonia","First League","Europe","Struga|Shkëndija|Shkupi|Vardar|Rabotnički|Tikvesh|Sileks|Bregalnica|Voska Sport|Gostivar"],
+["Kosovo","Superleague","Europe","Ballkani|Drita|Gjilani|Prishtina|Llapi|Malisheva|Dukagjini|Ferizaj|Feronikeli|Trepça'89"],
+["Estonia","Meistriliiga","Europe","Flora Tallinn|Levadia Tallinn|Paide Linnameeskond|Nõmme Kalju|Narva Trans|Tammeka|Vaprus|Kuressaare|Harju|Tallinna Kalev"],
+["Latvia","Virsliga","Europe","Riga FC|RFS|Liepāja|Valmiera|Daugavpils|Auda|Tukums 2000|Metta|Jelgava|Super Nova"],
+["Lithuania","A Lyga","Europe","Žalgiris Vilnius|Panevėžys|Kauno Žalgiris|Hegelmann|Sūduva|Džiugas|Banga|FA Šiauliai|Dainava|TransINVEST"],
+["Luxembourg","National Division","Europe","Differdange 03|Swift Hesperange|F91 Dudelange|Progrès Niederkorn|Jeunesse Esch|UNA Strassen|Victoria Rosport|Racing Union|Mondorf|Hostert"],
+["Malta","Premier League","Europe","Ħamrun Spartans|Floriana|Ħibernians|Valletta|Birkirkara|Gżira United|Sliema Wanderers|Marsaxlokk|Mosta|Naxxar Lions"],
+
+["Brazil","Brasileirão Série A","South America","Flamengo|Palmeiras|Botafogo|Atlético Mineiro|São Paulo|Fluminense|Corinthians|Santos|Grêmio|Internacional|Cruzeiro|Vasco da Gama|Bahia|Fortaleza|Athletico Paranaense|Red Bull Bragantino|Cuiabá|Vitória|Juventude|Criciúma"],
+["Argentina","Primera División","South America","River Plate|Boca Juniors|Racing Club|Independiente|San Lorenzo|Estudiantes|Vélez Sarsfield|Lanús|Talleres|Rosario Central|Newell's Old Boys|Huracán|Argentinos Juniors|Defensa y Justicia|Godoy Cruz|Belgrano|Unión|Platense|Banfield|Central Córdoba"],
+["USA","MLS","North America","Inter Miami|LAFC|LA Galaxy|New York City FC|New York Red Bulls|Atlanta United|Seattle Sounders|Portland Timbers|Columbus Crew|FC Cincinnati|Philadelphia Union|Orlando City|Austin FC|FC Dallas|Houston Dynamo|Chicago Fire"],
+["Mexico","Liga MX","North America","Club América|Guadalajara|Cruz Azul|Tigres UANL|Monterrey|Pumas UNAM|Toluca|Pachuca|León|Santos Laguna|Atlas|Tijuana|Necaxa|Puebla|Querétaro|Atlético San Luis"],
+["Chile","Primera División","South America","Colo-Colo|Universidad de Chile|Universidad Católica|Palestino|Unión Española|Everton|Huachipato|Cobresal|O'Higgins|Audax Italiano|Ñublense|Coquimbo Unido|Cobreloa|La Calera|Deportes Iquique|Copiapó"],
+
+];
+const L=leagueData.map(x=>({country:x[0],name:x[1],continent:x[2],teams:x[3].split("|")}));
+const countryCodes={"England":"ENG","Spain":"ESP","Italy":"ITA","Germany":"GER","France":"FRA","Netherlands":"NED","Portugal":"POR","Scotland":"SCO","Belgium":"BEL","Turkey":"TUR","Austria":"AUT","Switzerland":"SUI","Greece":"GRE","Denmark":"DEN","Norway":"NOR","Sweden":"SWE","Poland":"POL","Czech Republic":"CZE","Czechia":"CZE","Croatia":"CRO","Serbia":"SRB","Ukraine":"UKR","Russia":"RUS","Romania":"ROU","Bulgaria":"BUL","Hungary":"HUN","Slovakia":"SVK","Slovenia":"SVN","Bosnia and Herzegovina":"BIH","Ireland":"IRL","Finland":"FIN","Iceland":"ISL","Northern Ireland":"NIR","Wales":"WAL","Cyprus":"CYP","Israel":"ISR","Azerbaijan":"AZE","Georgia":"GEO","Armenia":"ARM","Kazakhstan":"KAZ","Belarus":"BLR","Moldova":"MDA","Albania":"ALB","Montenegro":"MNE","North Macedonia":"MKD","Kosovo":"KOS","Estonia":"EST","Latvia":"LVA","Lithuania":"LTU","Luxembourg":"LUX","Malta":"MLT","Brazil":"BRA","Argentina":"ARG","USA":"USA","Mexico":"MEX","Chile":"CHI"};
+const leagueLabel=l=>`${l.name} (${countryCodes[l.country]||l.country.slice(0,3).toUpperCase()})`;
+
+const famous={
+"Liverpool":[["Alisson","GK",89,31,160000],["Trent Alexander-Arnold","RB",87,25,180000],["Virgil van Dijk","CB",90,32,220000],["Ibrahima Konaté","CB",86,25,140000],["Andrew Robertson","LB",85,30,160000],["Alexis Mac Allister","CM",87,25,150000],["Ryan Gravenberch","CM",84,22,100000],["Dominik Szoboszlai","AM",85,23,120000],["Mohamed Salah","RW",91,32,350000],["Luis Díaz","LW",86,27,140000],["Darwin Núñez","ST",83,25,140000],["Caoimhín Kelleher","GK",80,25,45000],["Joe Gomez","CB",81,27,85000],["Curtis Jones","CM",82,23,75000],["Diogo Jota","ST",86,27,150000],["Cody Gakpo","LW",85,25,120000],["Harvey Elliott","AM",80,21,50000],["Wataru Endo","DM",79,31,50000]],
+"Real Madrid":[["Thibaut Courtois","GK",90,32,250000],["Dani Carvajal","RB",85,32,180000],["Antonio Rüdiger","CB",88,31,200000],["Éder Militão","CB",86,26,170000],["Ferland Mendy","LB",84,29,120000],["Aurélien Tchouaméni","DM",87,24,170000],["Federico Valverde","CM",89,25,220000],["Jude Bellingham","AM",92,21,300000],["Rodrygo","RW",87,23,180000],["Kylian Mbappé","ST",93,25,450000],["Vinícius Júnior","LW",92,24,350000],["Andriy Lunin","GK",82,25,60000],["Luka Modrić","CM",86,38,120000],["Eduardo Camavinga","CM",86,21,130000],["Brahim Díaz","AM",84,24,90000]],
+"Manchester City":[["Ederson","GK",88,30,200000],["Kyle Walker","RB",84,34,150000],["Rúben Dias","CB",89,27,180000],["John Stones","CB",86,30,150000],["Joško Gvardiol","LB",87,22,140000],["Rodri","DM",91,28,220000],["Kevin De Bruyne","CM",91,33,300000],["Bernardo Silva","AM",88,29,180000],["Phil Foden","RW",90,24,200000],["Erling Haaland","ST",92,24,350000],["Jack Grealish","LW",84,28,200000],["Stefan Ortega","GK",79,31,50000],["Manuel Akanji","CB",84,28,100000],["Mateo Kovačić","CM",83,30,100000],["Jérémy Doku","LW",85,22,85000]],
+"Barcelona":[["Marc-André ter Stegen","GK",88,32,180000],["Jules Koundé","RB",86,25,140000],["Ronald Araújo","CB",88,25,160000],["Pau Cubarsí","CB",82,17,25000],["Alejandro Balde","LB",84,20,80000],["Frenkie de Jong","CM",87,27,250000],["Pedri","CM",90,21,180000],["Gavi","CM",86,20,120000],["Lamine Yamal","RW",89,17,50000],["Robert Lewandowski","ST",89,35,300000],["Raphinha","LW",87,27,140000],["Iñaki Peña","GK",78,25,25000],["Dani Olmo","AM",86,26,140000],["Ferran Torres","FW",83,24,100000],["Fermín López","AM",82,21,40000]],
+"Inter":[["Yann Sommer","GK",86,35,100000],["Benjamin Pavard","CB",86,28,120000],["Alessandro Bastoni","CB",88,25,150000],["Francesco Acerbi","CB",84,36,80000],["Federico Dimarco","LWB",87,26,100000],["Hakan Çalhanoğlu","DM",88,30,140000],["Nicolò Barella","CM",90,27,180000],["Henrikh Mkhitaryan","CM",84,35,80000],["Denzel Dumfries","RWB",85,28,100000],["Lautaro Martínez","ST",91,26,220000],["Marcus Thuram","ST",87,26,140000]],
+"Flamengo":[["Agustín Rossi","GK",82,28,50000],["Guillermo Varela","RB",78,31,35000],["Léo Pereira","CB",80,28,45000],["Fabrício Bruno","CB",80,28,40000],["Ayrton Lucas","LB",80,26,45000],["Erick Pulgar","DM",81,30,60000],["Gerson","CM",84,27,90000],["Nicolás de la Cruz","CM",85,27,90000],["Giorgian De Arrascaeta","AM",87,30,110000],["Bruno Henrique","LW",84,33,80000],["Pedro","ST",86,27,100000]],
+"River Plate":[["Franco Armani","GK",82,37,35000],["Fabricio Bustos","RB",79,28,30000],["Germán Pezzella","CB",82,33,45000],["Paulo Díaz","CB",82,29,45000],["Marcos Acuña","LB",83,32,50000],["Matías Kranevitter","DM",78,31,35000],["Rodrigo Aliendro","CM",79,33,35000],["Nacho Fernández","AM",82,34,45000],["Facundo Colidio","FW",81,24,35000],["Miguel Borja","ST",84,31,60000],["Pablo Solari","RW",82,23,35000]]
+};
+const firstNames=["Luca","Mateo","Noah","Daniel","Oscar","Leo","Adam","Nico","Felix","Alex","David","Samuel","Max","Rafael","Ivan","Milan","Andrej","Lucas","Marco","Emil"];
+const lastNames=["Silva","Müller","García","Rossi","Costa","Fernández","Martin","Petrović","Santos","Pérez","Novak","Kovač","Andersson","Brown","Klein"];
+const formations={"4-3-3":[[50,90],[15,72],[38,76],[62,76],[85,72],[30,53],[50,58],[70,53],[17,28],[50,17],[83,28]],"4-2-3-1":[[50,90],[15,72],[38,76],[62,76],[85,72],[38,58],[62,58],[17,34],[50,31],[83,34],[50,15]],"3-5-2":[[50,90],[28,75],[50,78],[72,75],[12,51],[32,55],[50,58],[68,55],[88,51],[38,20],[62,20]],"4-4-2":[[50,90],[15,72],[38,76],[62,76],[85,72],[15,51],[38,51],[62,51],[85,51],[38,20],[62,20]]};
+const clubBudgetBase={England:18,Spain:12,Germany:12,Italy:10,France:8,Netherlands:3.5,Portugal:3.2,Turkey:2.8,Scotland:2.2,Belgium:2.1,Greece:1.5,Denmark:1.3,Norway:1.1,Sweden:.9,Poland:.9,Czechia:.85,Croatia:.7,Serbia:.65,"Bosnia and Herzegovina":.22,Ukraine:.8,Russia:5,Romania:.45,Bulgaria:.35,Hungary:.45,Slovakia:.35,Slovenia:.3,Ireland:.22,Finland:.2,Iceland:.12,"Northern Ireland":.1,Wales:.1,Cyprus:.8,Israel:1.3,Azerbaijan:1.0,Georgia:.25,Armenia:.2,Kazakhstan:.8,Belarus:.2,Moldova:.12,Albania:.15,Montenegro:.09,"North Macedonia":.12,Kosovo:.12,Estonia:.08,Latvia:.09,Lithuania:.09,Luxembourg:.1,Malta:.08,Brazil:4,Argentina:2.3,USA:5,Mexico:4,Chile:.8};
+const bigClubs=new Set(["Liverpool","Manchester City","Arsenal","Chelsea","Manchester United","Tottenham","Newcastle United","Real Madrid","Barcelona","Atlético Madrid","Bayern Munich","Borussia Dortmund","Paris Saint-Germain","PSG","Juventus","Inter","AC Milan","Napoli","Roma","Flamengo","Palmeiras","River Plate","Boca Juniors","Inter Miami","Club América","Tigres UANL","Celtic","Rangers","Ajax","PSV","Feyenoord","Benfica","Porto","Sporting CP","Galatasaray","Fenerbahçe","Beşiktaş","Olympiacos","Panathinaikos","Crvena zvezda","Partizan","Dinamo Zagreb","Hajduk Split","Copenhagen","Shakhtar Donetsk","Zenit","Qarabağ","Sheriff Tiraspol","Zrinjski","Borac Banja Luka","Sarajevo"]);
+function clubFinanceMultiplier(club){if(bigClubs.has(club))return 3.2;let l=leagueFor(club),i=l.teams.indexOf(club);return i===0?1.45:i===1?1.25:i<4?1.1:i>l.teams.length-4?.62:.82}
+function getClubBudget(club){let l=leagueFor(club),base=clubBudgetBase[l.country]||.2,rank=strength(club);let mult=clubFinanceMultiplier(club)*(rank>84?1.35:rank>78?1.12:rank<65?.68:1);let amount=base*mult;return Math.max(.03,Math.round(amount*10)/10)}
+function getClubRevenue(club){let l=leagueFor(club),base=(clubBudgetBase[l.country]||.2)*7;return Math.max(.35,Math.round(base*clubFinanceMultiplier(club)*10)/10)}
+let S={club:"Liverpool",league:"Premier League",country:"England",continent:"Europe",page:"home",date:1,month:7,year:2026,budget:95,startingBudget:95,players:[],fixtures:[],table:[],points:0,w:0,d:0,l:0,gf:0,ga:0,formation:"4-3-3",mentality:"Positive",passing:"Short",tempo:"Normal",press:"High",academy:3,academyPlayers:[],messages:[],euro:{},matchIndex:-1,saveName:"Career 1"};
+function leagueFor(club){return L.find(l=>l.teams.includes(club))||L[0]}
+function avg(){return Math.round(S.players.reduce((a,p)=>a+p.ovr,0)/Math.max(1,S.players.length))}
+function strength(club){let x=famous[club];if(x)return Math.round(x.reduce((a,p)=>a+p[2],0)/x.length);return 65+(club.length*7%18)}
+let playerDatabase=null,playerDatabasePromise=null,playerDbStatus="not loaded",playerDbError="";
+const PLAYER_DB_URL="https://huggingface.co/datasets/ngeorgea/transfermarkt-player-scores/resolve/main/players.csv";
+function parseCSV(text){let rows=[],row=[],cell="",quoted=false;for(let i=0;i<text.length;i++){let c=text[i];if(quoted){if(c==='"'&&text[i+1]==='"'){cell+='"';i++}else if(c==='"')quoted=false;else cell+=c}else if(c==='"')quoted=true;else if(c===','){row.push(cell);cell=""}else if(c==='\n'){row.push(cell);rows.push(row);row=[];cell=""}else if(c!=='\r')cell+=c}if(cell.length||row.length){row.push(cell);rows.push(row)}return rows}
+function normClub(v){return String(v||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/&/g,"and").replace(/[^a-z0-9]+/g," ").replace(/\b(fc|cf|afc|sc|ac|fk|sv|club|calcio|de|the)\b/g," ").replace(/\s+/g," ").trim()}
+const clubAliases={"Liverpool":"Liverpool FC","Real Madrid":"Real Madrid CF","Barcelona":"FC Barcelona","Inter":"FC Internazionale Milano","Manchester City":"Manchester City","River Plate":"CA River Plate","Flamengo":"CR Flamengo","Bayern Munich":"FC Bayern München","Crvena zvezda":"FK Crvena Zvezda","Red Star Belgrade":"FK Crvena Zvezda","Partizan":"FK Partizan","Dinamo Zagreb":"GNK Dinamo Zagreb","Hajduk Split":"HNK Hajduk Split","Zrinjski":"HŠK Zrinjski Mostar","Borac Banja Luka":"FK Borac Banja Luka","Sarajevo":"FK Sarajevo","Željezničar":"FK Željezničar Sarajevo","Radnik Bijeljina":"FK Radnik Bijeljina"};
+function loadRealPlayerDatabase(){if(playerDatabase)return Promise.resolve(playerDatabase);if(playerDatabasePromise)return playerDatabasePromise;playerDbStatus="loading";playerDbError="";playerDatabasePromise=fetch(PLAYER_DB_URL).then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.text()}).then(csv=>{let rows=parseCSV(csv);if(rows.length<2)throw new Error("Player file is empty");let headers=rows.shift(),ix=Object.fromEntries(headers.map((h,i)=>[h,i])),idx={};for(let r of rows){let club=r[ix.current_club_name],name=r[ix.name];if(!club||!name)continue;let key=normClub(club);(idx[key]||(idx[key]=[])).push({name,club,position:r[ix.position]||"",sub:r[ix.sub_position]||"",dob:r[ix.date_of_birth]||"",value:Number(r[ix.market_value_in_eur])||0,contract:r[ix.contract_expiration_date]||"",citizenship:r[ix.country_of_citizenship]||""})}Object.values(idx).forEach(a=>a.sort((x,y)=>y.value-x.value));playerDatabase=idx;playerDbStatus="loaded";return idx}).catch(e=>{playerDbStatus="unavailable";playerDbError=e.message;playerDatabasePromise=null;throw e});return playerDatabasePromise}
+function ageFromDob(dob){let d=new Date(dob);if(!dob||isNaN(d))return 24;let a=2026-d.getUTCFullYear();if(new Date("2026-07-01")<new Date(Date.UTC(2026,d.getUTCMonth(),d.getUTCDate())))a--;return Math.max(16,Math.min(42,a))}
+function gamePosition(pos,sub){let x=(sub+" "+pos).toLowerCase();if(x.includes("goalkeeper"))return "GK";if(x.includes("centre-back")||x.includes("center-back")||x.includes("defender"))return x.includes("left")?"LB":x.includes("right")?"RB":"CB";if(x.includes("left-back"))return "LB";if(x.includes("right-back"))return "RB";if(x.includes("full-back"))return x.includes("left")?"LB":"RB";if(x.includes("defensive midfield"))return "DM";if(x.includes("attacking midfield"))return "AM";if(x.includes("midfield"))return "CM";if(x.includes("left winger"))return "LW";if(x.includes("right winger"))return "RW";if(x.includes("wing"))return x.includes("left")?"LW":"RW";if(x.includes("attack")||x.includes("forward")||x.includes("striker"))return "ST";return "CM"}
+function estimateOVR(value,age){let v=Math.max(0,value);let rating=v>=100000000?91:v>=70000000?88:v>=40000000?85:v>=25000000?82:v>=15000000?79:v>=8000000?76:v>=4000000?73:v>=2000000?70:v>=1000000?68:v>=500000?65:v>=200000?62:v>=50000?59:56;if(age<21)rating+=1;if(age>31)rating-=Math.min(4,Math.floor((age-30)/2));return Math.max(50,Math.min(93,rating))}
+function weeklyWageEstimate(ovr,country){let f={England:2.1,Spain:1.35,Germany:1.4,Italy:1.3,France:1.15,Netherlands:.72,Portugal:.58,Turkey:.55,Scotland:.48,Belgium:.48,Greece:.36,Denmark:.34,Norway:.3,Sweden:.28,Poland:.25,Croatia:.18,Serbia:.16,"Bosnia and Herzegovina":.055,Brazil:.42,Argentina:.3,USA:.55,Mexico:.42,Chile:.2};let factor=f[country]||.12;return Math.max(250,Math.round(Math.pow(Math.max(2,ovr-48),2)*19*factor/50)*50)}
+function realSquadFor(club){if(!playerDatabase)return null;let l=leagueFor(club),names=[club,clubAliases[club]].filter(Boolean),rows=[];for(let n of names){let found=playerDatabase[normClub(n)];if(found&&found.length){rows=found;break}}if(!rows.length){let key=normClub(club),keys=Object.keys(playerDatabase),best=keys.find(k=>k===key)||keys.find(k=>k.includes(key)&&key.length>5)||keys.find(k=>key.includes(k)&&k.length>5);if(best)rows=playerDatabase[best]}if(!rows.length)return null;return rows.slice(0,28).map((p,i)=>{let age=ageFromDob(p.dob),ovr=estimateOVR(p.value,age),contractYear=p.contract?Number(String(p.contract).slice(0,4)):2028;return{name:p.name,pos:gamePosition(p.position,p.sub),ovr,age,wage:weeklyWageEstimate(ovr,l.country),value:Math.round(p.value/1000000*10)/10,contract:contractYear||2028,morale:75+(i*7%20),fitness:92-(i*3%12),apps:0,goals:0,academy:false,realData:true,rosterSource:"Transfermarkt",marketValue:p.value,citizenship:p.citizenship}})}
+function makeSquad(club){let live=realSquadFor(club);if(live&&live.length>=11)return live;let data=famous[club];if(data)return data.map((p,i)=>({name:p[0],pos:p[1],ovr:p[2],age:p[3],wage:p[4],value:Math.round(p[2]*p[2]*.012),contract:2027+(i%4),morale:75+(i*7%22),fitness:92-(i*3%15),apps:0,goals:0,academy:false,realData:true,rosterSource:"built-in historical list"}));let base=strength(club),l=leagueFor(club),pos=["GK","RB","CB","CB","LB","DM","CM","CM","RW","ST","LW","GK","CB","CM","FW","AM","LB","ST"];let used=new Set();return pos.map((p,i)=>{let seed=(i*37+club.length*13+club.charCodeAt(0))%firstNames.length,ln=(i*11+club.length*7+club.charCodeAt(club.length-1))%lastNames.length,name=firstNames[seed]+" "+lastNames[ln];while(used.has(name)){seed=(seed+1)%firstNames.length;ln=(ln+3)%lastNames.length;name=firstNames[seed]+" "+lastNames[ln]}used.add(name);let ovr=Math.max(50,base+Math.floor(Math.random()*9)-4);return{name,pos:p,ovr,age:18+(i*5%16),wage:weeklyWageEstimate(ovr,l.country),value:Math.round(ovr*ovr*.004),contract:2027+(i%4),morale:72+Math.floor(Math.random()*25),fitness:90+Math.floor(Math.random()*10),apps:0,goals:0,academy:false,realData:false}})}
+function roundRobin(teams){let arr=[...teams];if(arr.length%2)arr.push("BYE");let n=arr.length,rounds=[];for(let r=0;r<n-1;r++){let games=[];for(let i=0;i<n/2;i++){let a=arr[i],b=arr[n-1-i];if(a!=="BYE"&&b!=="BYE")games.push({home:r%2?a:b,away:r%2?b:a,done:false,score:null});}rounds.push(games);arr=[arr[0],arr[n-1],...arr.slice(1,n-1)];}return rounds.concat(rounds.map(r=>r.map(g=>({home:g.away,away:g.home,done:false,score:null}))));}
+function initTable(){return leagueFor(S.club).teams.map(c=>({club:c,p:0,w:0,d:0,l:0,gf:0,ga:0,pts:0}));}
+function euroInit(nextSeason=false){
+ let euroLeagues=L.filter(x=>x.continent==="Europe");
+ let leagueRank=[...euroLeagues].sort((a,b)=>b.teams.reduce((v,c)=>v+strength(c),0)/b.teams.length-a.teams.reduce((v,c)=>v+strength(c),0)/a.teams.length);
+ let places=[];
+ euroLeagues.forEach(l=>{
+   let ranked;
+   if(nextSeason&&l.name===S.league&&S.table.length){
+     let actual=[...S.table].sort((a,b)=>b.pts-a.pts||(b.gf-b.ga)-(a.gf-a.ga)).map(x=>x.club);
+     ranked=[...actual,...l.teams.filter(c=>!actual.includes(c))];
+   }else{
+     ranked=[...l.teams].sort((a,b)=>{
+       let va=strength(a)+(nextSeason?(Math.random()*9-4.5):0);
+       let vb=strength(b)+(nextSeason?(Math.random()*9-4.5):0);
+       return vb-va;
+     });
+   }
+   places.push({league:l,ranked,coef:leagueRank.indexOf(l)});
+ });
+ // Approximate UEFA access list: stronger leagues receive more direct places.
+ let qualified={UCL:[],UEL:[],UECL:[]};
+ places.forEach(x=>{
+   let n=leagueRank.length, r=x.coef;
+   let ucl=r<4?4:r<7?3:r<12?2:1;
+   let uel=r<4?2:r<10?2:1;
+   let uecl=r<8?1:2;
+   x.ranked.slice(0,ucl).forEach(c=>qualified.UCL.push(c));
+   x.ranked.slice(ucl,ucl+uel).forEach(c=>qualified.UEL.push(c));
+   x.ranked.slice(ucl+uel,ucl+uel+uecl).forEach(c=>qualified.UECL.push(c));
+ });
+ // Fill the 36-team league phases from the strongest remaining eligible clubs.
+ let all=places.flatMap(x=>x.ranked).filter((c,i,a)=>a.indexOf(c)===i);
+ ["UCL","UEL","UECL"].forEach(k=>{
+   let seen=new Set(qualified[k]);
+   let pool=qualified[k].concat(all.filter(c=>!seen.has(c)).sort((a,b)=>strength(b)-strength(a)));
+   qualified[k]=pool.slice(0,36).map(c=>({club:c,p:0,w:0,d:0,l:0,gf:0,ga:0,pts:0}));
+ });
+ S.euro=qualified;
+ S.euroSeason=S.euroSeason||2026;
+ S.euroHistory=S.euroHistory||[];
+ if(nextSeason)S.euroHistory.push({season:S.euroSeason,clubs:Object.fromEntries(Object.entries(qualified).map(([k,v])=>[k,v.map(x=>x.club)]))});
+}
+function build(){let l=leagueFor(S.club);S.league=l.name;S.country=l.country;S.continent=l.continent;S.players=makeSquad(S.club);S.squadDataSource=S.players.some(p=>p.rosterSource==="Transfermarkt")?"Transfermarkt snapshot (06 Jul 2026)":S.players.every(p=>p.realData)?"Built-in roster list (older; verify transfers)":"Generated fallback — no verified roster match";S.fixtures=roundRobin(l.teams).flat();S.table=initTable();S.academyPlayers=Array.from({length:5},(_,i)=>({name:firstNames[(i+7)%20]+" "+lastNames[(i+5)%15],pos:["CM","ST","CB","RW","GK"][i],age:16+Math.floor(Math.random()*3),ovr:52+Math.floor(Math.random()*13),potential:75+Math.floor(Math.random()*18),wage:0,value:0,contract:2030,morale:80,fitness:100,academy:true}));euroInit();S.messages=["Welcome to the club. Your season is ready to begin.","The board has set its initial objectives."];render();}
+function toast(t){let e=$("#toast");e.textContent=t;e.style.display="block";setTimeout(()=>e.style.display="none",2300)}
+function nav(p){S.page=p;document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===p));render()}
+$("#nav").onclick=e=>{let b=e.target.closest("[data-page]");if(b)nav(b.dataset.page)};
+function H(k,t,s,a=""){return `<div class="head"><div><div class="eyebrow">${k}</div><h1>${t}</h1><div class="muted">${s}</div></div><div class="formrow">${a}</div></div>`}
+function metric(l,v,f){return `<div class="card"><div class="label">${l}</div><div class="metric">${v}</div><div class="small muted">${f||""}</div></div>`}
+function dateString(){return `${String(S.date).padStart(2,"0")} ${["","JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"][S.month]} ${S.year}`}
+function nextFixture(){return S.fixtures.find(f=>!f.done&&(f.home===S.club||f.away===S.club))}
+function position(){return [...S.table].sort((a,b)=>b.pts-a.pts||(b.gf-b.ga)-(a.gf-a.ga)).findIndex(x=>x.club===S.club)+1}
+function fixHtml(f){return `<div class="fixture"><b class="right">${f.home}</b><div class="score">${f.done?f.score:"VS"}<small>${f.done?"FULL TIME":"LEAGUE"}</small></div><b>${f.away}</b></div>`}
+function render(){let pageMap={home:home,squad:squad,tactics:tactics,training:training,transfers:transfers,finances:finances,fixtures:fixtures,table:tablePage,europe:europe,world:world,inbox:inbox,board:board};$("#sideClub").textContent=S.club;$("#sideLeague").textContent=S.league;$("#crest").textContent=S.club.split(" ").map(x=>x[0]).join("").slice(0,3).toUpperCase();$("#dateTop").textContent=dateString()+` · SEASON ${S.euroSeason||2026}/${String((S.euroSeason||2026)+1).slice(-2)}`;$("#topClub").textContent=S.club.toUpperCase();$("#main").innerHTML=pageMap[S.page]();}
+function home(){let f=nextFixture();return H("MANAGER HOME","Club Dashboard",`${S.club} · ${S.league} · ${S.country}`,`<button class="primary" onclick="continueGame()">Continue</button>`)+`<div class="grid g4">${metric("LEAGUE POSITION",position()+".","Current standing")}${metric("POINTS",S.points,`${S.w}W · ${S.d}D · ${S.l}L`)}${metric("SQUAD ABILITY",avg(),"Average first-team rating")}${metric("TRANSFER BUDGET","€"+S.budget+"m","Available funds")}</div><div class="grid g2" style="margin-top:14px"><div class="card"><div class="row"><h3>Next Match</h3><span class="pill">UPCOMING</span></div>${f?fixHtml(f):"Season complete"}<div class="row" style="margin-top:12px"><span class="muted small">Select matchday to prepare your team.</span><button class="primary" onclick="openNextMatch()">Match Centre →</button></div></div><div class="card"><div class="row"><h3>Club Inbox</h3><span class="pill gold">${S.messages.length} messages</span></div>${S.messages.slice(-3).reverse().map(m=>`<p class="small" style="padding:6px 0;border-bottom:1px solid var(--line)">✉ ${m}</p>`).join("")}<button onclick="nav('inbox')">Open Inbox</button></div></div><div class="section"><h2>Season Progress</h2><span class="muted small">${S.fixtures.filter(f=>f.done).length}/${S.fixtures.length} league matches played</span></div><div class="card"><div class="bar"><i style="width:${100*S.fixtures.filter(f=>f.done).length/S.fixtures.length}%"></i></div><div class="section"><h2>Recent Results</h2><button onclick="nav('fixtures')">All fixtures →</button></div>${S.fixtures.filter(f=>f.done).slice(-3).reverse().map(fixHtml).join("")||'<div class="empty">No matches played yet.</div>'}</div>`}
+function squad(){return H("SQUAD MANAGEMENT","First Team & Contracts","Player ability, wages, contract expiry, value and condition.")+`<div class="card" style="margin-bottom:12px"><div class="row"><div><b>Player database</b><div class="small muted">${S.squadDataSource||"Not yet checked"} · OVR ratings are estimates based on market value, not official ratings.</div></div><button onclick="refreshRealSquad()">UPDATE REAL SQUAD</button></div>${playerDbStatus==="unavailable"?`<p class="small" style="color:#ffb0a6">Online database unavailable: ${playerDbError}. This club is using fallback players.</p>`:""}</div><div class="grid g4">${metric("SQUAD SIZE",S.players.length,"First team")}${metric("WEEKLY WAGES","€"+Math.round(S.players.reduce((a,p)=>a+p.wage,0)/1000)+"k","Total wage bill")}${metric("SQUAD VALUE","€"+S.players.reduce((a,p)=>a+p.value,0)+"m","Estimated")}${metric("AVERAGE AGE",(S.players.reduce((a,p)=>a+p.age,0)/S.players.length).toFixed(1),"Years")}</div><div class="section"><h2>First Team</h2><span class="muted small">Click a player to view contract details</span></div><div class="card"><table class="table"><thead><tr><th>PLAYER</th><th>POS</th><th class="num">AGE</th><th class="num">OVR</th><th class="num">WAGE/W</th><th class="num">CONTRACT</th><th class="num">FIT</th></tr></thead><tbody>${S.players.map((p,i)=>`<tr><td><button style="padding:0;background:none;border:0;text-align:left" onclick="playerDetails(${i})"><b>${p.name}</b></button></td><td>${p.pos}</td><td class="num">${p.age}</td><td class="num" style="color:var(--green);font-weight:900">${p.ovr}</td><td class="num">€${p.wage.toLocaleString("en-US")}</td><td class="num">${p.contract}</td><td class="num">${p.fitness}%</td></tr>`).join("")}</tbody></table></div>`}
+async function refreshRealSquad(){toast("Connecting to player database…");try{await loadRealPlayerDatabase();let players=realSquadFor(S.club);if(!players||players.length<11){toast("No complete verified squad found for this club in the dataset.");return}S.players=players;S.squadDataSource="Transfermarkt snapshot (06 Jul 2026)";S.messages.push("Real player roster loaded for "+S.club+" from the public Transfermarkt dataset.");render();toast("Loaded "+players.length+" real player records.")}catch(e){toast("Could not load online players. Check internet connection.")}}
+function playerDetails(i){let p=S.players[i];modal(`<div class="row"><h2>${p.name}</h2><button onclick="closeModal()">✕</button></div><div class="grid g3">${metric("ABILITY",p.ovr,"Current rating")}${metric("VALUE","€"+p.value+"m","Estimated transfer value")}${metric("AGE",p.age,"Years")}</div><p>Position: <b>${p.pos}</b> · Morale: ${p.morale}% · Fitness: ${p.fitness}%</p><p>Weekly wage: <b>€${p.wage.toLocaleString("en-US")}</b></p><p>Contract expires: <b>June ${p.contract}</b></p><p>Appearances: ${p.apps} · Goals: ${p.goals}</p><button onclick="offerContract(${i})" class="primary">Offer new contract</button>`)}
+function offerContract(i){let p=S.players[i],raise=Math.round(p.wage*1.12);p.wage=raise;p.contract+=3;S.messages.push(p.name+" signed a new contract until 20"+p.contract+". Weekly wage €"+raise.toLocaleString("en-US")+".");closeModal();toast("Contract renewed: "+p.name);render()}
+function tactics(){let coords=formations[S.formation],ps=S.players;return H("MATCH PREPARATION","Tactics","Formation, mentality and team instructions.")+`<div class="grid g2"><div class="card"><h3>Formation</h3><select onchange="S.formation=this.value;render()">${Object.keys(formations).map(f=>`<option ${S.formation===f?"selected":""}>${f}</option>`).join("")}</select><div class="pitch">${coords.map((xy,i)=>`<div class="dot ${i===0?"gk":""}" style="left:${xy[0]}%;top:${xy[1]}%">${(ps[i]?.name||"Player").split(" ").slice(-1)[0].slice(0,8)}</div>`).join("")}</div></div><div class="card"><h3>Team Instructions</h3>${selectField("Mentality","mentality",["Very Defensive","Defensive","Balanced","Positive","Attacking","Very Attacking"])}${selectField("Passing","passing",["Short","Mixed","Direct","Long balls"])}${selectField("Tempo","tempo",["Low","Normal","High","Very High"])}${selectField("Pressing","press",["Low block","Mid block","High","Gegenpress"])}<button class="primary" onclick="toast('Tactics saved')">Confirm Tactics</button></div></div>`}
+function selectField(label,key,vals){return `<label class="label">${label.toUpperCase()}</label><select style="display:block;width:100%;margin:4px 0 13px" onchange="S.${key}=this.value">${vals.map(v=>`<option ${S[key]===v?"selected":""}>${v}</option>`).join("")}</select>`}
+function training(){return H("DEVELOPMENT","Training & Youth Academy","Choose training focus, invest in youth development and promote prospects.")+`<div class="grid g3">${["Attacking","Defending","Possession","Fitness","Set Pieces","Team Cohesion"].map(x=>`<div class="card"><h3>${x}</h3><p class="muted small">Weekly team training focus.</p><button onclick="train('${x}')">Set focus</button></div>`).join("")}</div><div class="section"><h2>Youth Academy</h2><span class="pill">FACILITIES LEVEL ${S.academy}</span></div><div class="card"><div class="row"><div><b>Academy investment</b><p class="muted small">Improve youth recruitment and player development.</p></div><button onclick="upgradeAcademy()">Upgrade · €${Math.max(.03,Math.round(getClubRevenue(S.club)*.025*100)/100)}m</button></div><table class="table"><thead><tr><th>PROSPECT</th><th>POS</th><th>AGE</th><th>ABILITY</th><th>POTENTIAL</th><th></th></tr></thead><tbody>${S.academyPlayers.map((p,i)=>`<tr><td><b>${p.name}</b></td><td>${p.pos}</td><td>${p.age}</td><td>${p.ovr}</td><td style="color:var(--green)">${p.potential}</td><td><button onclick="promote(${i})">Promote</button></td></tr>`).join("")}</tbody></table></div>`}
+function train(x){S.players.forEach(p=>{p.fitness=Math.max(60,p.fitness-(x==="Fitness"?-4:2));if(Math.random()<.2&&p.age<25)p.ovr=Math.min(99,p.ovr+1)});S.messages.push("Training focus set to "+x+".");toast(x+" training scheduled.");render()}
+function upgradeAcademy(){let cost=Math.max(.03,Math.round(getClubRevenue(S.club)*.025*100)/100);if(S.budget<cost)return toast("Not enough transfer funds.");S.budget-=cost;S.academy=Math.min(5,S.academy+1);S.academyPlayers.forEach(p=>p.potential=Math.min(99,p.potential+2));toast("Academy upgraded to level "+S.academy);render()}
+function promote(i){let p=S.academyPlayers[i];if(S.players.length>=30)return toast("First team squad is full.");S.players.push({...p,wage:1000,value:1,contract:2030,morale:85,fitness:100,apps:0,goals:0,academy:false});S.academyPlayers.splice(i,1);S.messages.push(p.name+" has been promoted from the academy.");toast("Youth player promoted.");render()}
+function transfers(){let targets=[["Jonathan David","ST",82,25,34],["Jarrad Branthwaite","CB",81,22,38],["Xavi Simons","AM",84,21,55],["Nico Williams","LW",85,22,60],["Benjamin Šeško","ST",83,21,48],["Teun Koopmeiners","CM",84,26,42],["Takefusa Kubo","RW",83,23,39],["Morten Hjulmand","DM",82,25,32]];return H("RECRUITMENT","Transfer Centre","Scouting reports, transfer fees and contract offers.")+`<div class="grid g3">${metric("TRANSFER BUDGET","€"+S.budget+"m","Available")}${metric("WEEKLY WAGES","€"+Math.round(S.players.reduce((a,p)=>a+p.wage,0)/1000)+"k","Current wage bill")}${metric("SQUAD SIZE",S.players.length,"First team")}</div><div class="section"><h2>Scouted Players</h2><span class="muted small">Test shortlist · illustrative market values</span></div><div class="card"><table class="table"><thead><tr><th>PLAYER</th><th>POS</th><th>AGE</th><th>OVR</th><th>FEE</th><th>WAGE/W</th><th></th></tr></thead><tbody>${targets.map((p,i)=>`<tr><td><b>${p[0]}</b></td><td>${p[1]}</td><td>${p[3]}</td><td>${p[2]}</td><td>€${p[4]}m</td><td>€${(p[4]*1800).toLocaleString("en-US")}</td><td><button onclick="buyTarget(${i})">Sign</button></td></tr>`).join("")}</tbody></table></div>`}
+function buyTarget(i){let t=[["Jonathan David","ST",82,25,34],["Jarrad Branthwaite","CB",81,22,38],["Xavi Simons","AM",84,21,55],["Nico Williams","LW",85,22,60],["Benjamin Šeško","ST",83,21,48],["Teun Koopmeiners","CM",84,26,42],["Takefusa Kubo","RW",83,23,39],["Morten Hjulmand","DM",82,25,32]][i];if(S.budget<t[4])return toast("Not enough transfer budget.");S.budget-=t[4];S.players.push({name:t[0],pos:t[1],ovr:t[2],age:t[3],wage:t[4]*1800,value:t[4],contract:2030,morale:80,fitness:100,apps:0,goals:0});S.messages.push(t[0]+" joined for €"+t[4]+"m.");toast("Transfer completed.");render()}
+function finances(){let wages=S.players.reduce((a,p)=>a+p.wage,0),rev=getClubRevenue(S.club),broadcast=rev*.38,sponsor=rev*.27,matchday=rev*.18,other=rev*.17,ops=rev*.24,academy=rev*.035;return H("CLUB ACCOUNT","Finances","Estimated annual finances scaled to the club and its league.")+`<div class="grid g4">${metric("TRANSFER BUDGET","€"+S.budget.toFixed(1)+"m","Available funds")}${metric("WEEKLY WAGES","€"+Math.round(wages/1000)+"k","Current wage bill")}${metric("ANNUAL WAGES","€"+(wages*52/1e6).toFixed(2)+"m","Projected")}${metric("EST. CLUB VALUE","€"+Math.round(S.players.reduce((a,p)=>a+p.value,0)*1.6)+"m","Squad-based estimate")}</div><div class="grid g2" style="margin-top:14px"><div class="card"><h3>Annual income forecast</h3><p class="row"><span>Broadcast & league</span><b>€${broadcast.toFixed(1)}m</b></p><p class="row"><span>Sponsorship</span><b>€${sponsor.toFixed(1)}m</b></p><p class="row"><span>Matchday</span><b>€${matchday.toFixed(1)}m</b></p><p class="row"><span>Other income</span><b>€${other.toFixed(1)}m</b></p><p class="row"><b>Total revenue</b><b>€${rev.toFixed(1)}m</b></p></div><div class="card"><h3>Annual costs forecast</h3><p class="row"><span>Player wages</span><b>€${(wages*52/1e6).toFixed(1)}m</b></p><p class="row"><span>Staff & operations</span><b>€${ops.toFixed(1)}m</b></p><p class="row"><span>Academy</span><b>€${academy.toFixed(1)}m</b></p><p class="row"><span>Transfer spend this save</span><b>€${Math.max(0,(S.startingBudget||S.budget)-S.budget).toFixed(1)}m</b></p><p class="row"><b>Wage / revenue ratio</b><b>${Math.round(wages*52/Math.max(1,rev*1e6)*100)}%</b></p></div></div><div class="card" style="margin-top:14px"><h3>Financial model</h3><span class="pill">LEAGUE-SCALED ESTIMATE</span><p class="muted small">Transfer budgets and income are estimates calibrated by league economics and club stature. They are not audited club accounts or guaranteed real transfer budgets.</p></div>`}
+function fixtures(){return H("SEASON CALENDAR","Fixtures & Results","Full double round-robin schedule · 2 matches against each opponent.")+`<div class="card">${S.fixtures.map((f,i)=>`<div class="row" style="border-bottom:1px solid var(--line);padding:3px 0"><span class="muted small" style="width:60px">MD ${Math.floor(i/Math.max(1,leagueFor(S.club).teams.length-1))+1}</span><div style="flex:1">${fixHtml(f)}</div>${f.done?'<span class="pill">PLAYED</span>':`<button onclick="openMatch(${i})">Prepare</button>`}</div>`).join("")}</div>`}
+function tablePage(){let rows=[...S.table].sort((a,b)=>b.pts-a.pts||(b.gf-b.ga)-(a.gf-a.ga));return H("DOMESTIC COMPETITION","League Table",`${S.league} · ${S.country} · 2026/27`)+`<div class="card"><table class="table"><thead><tr><th>#</th><th>CLUB</th><th class="num">P</th><th class="num">W</th><th class="num">D</th><th class="num">L</th><th class="num">GD</th><th class="num">PTS</th></tr></thead><tbody>${rows.map((r,i)=>`<tr class="${r.club===S.club?"me":""}"><td>${i+1}</td><td><b>${r.club}</b></td><td class="num">${r.p}</td><td class="num">${r.w}</td><td class="num">${r.d}</td><td class="num">${r.l}</td><td class="num">${r.gf-r.ga}</td><td class="num"><b>${r.pts}</b></td></tr>`).join("")}</tbody></table></div>`}
+function europe(){let keys=["UCL","UEL","UECL"];return H("CONTINENTAL FOOTBALL","European Competitions",`Season ${S.euroSeason||2026}/${String((S.euroSeason||2026)+1).slice(-2)} · 36 clubs per competition · qualification based on domestic places.`)+`<div class="tabs"><button class="active">League Phase</button></div><div class="grid g3">${keys.map(k=>`<div class="card"><span class="pill">${k==="UCL"?"TOP TIER":k==="UEL"?"SECOND TIER":"THIRD TIER"}</span><h3 style="font-size:20px;margin-top:9px">${k==="UCL"?"Champions League":k==="UEL"?"Europa League":"Conference League"}</h3><div class="metric">${S.euro[k]?.length||36}</div><div class="muted small">Clubs in league phase</div><p class="small muted">Top 8 qualify directly for the round of 16. Places 9–24 enter the knockout play-off.</p><button onclick="euroTable('${k}')">Open competition</button></div>`).join("")}</div><div class="card" style="margin-top:14px"><h3>Qualification overview</h3><p class="muted small">This season has a defined 36-club field in each competition. At the next season rollover, domestic finishing positions determine entry places; stronger leagues receive more places. The access list is an approximation of UEFA coefficients, not an exact licensed UEFA database.</p></div>`}
+function euroTable(k){let a=S.euro[k];modal(`<div class="row"><h2>${k==="UCL"?"Champions League":k==="UEL"?"Europa League":"Conference League"} · League Phase</h2><button onclick="closeModal()">✕</button></div><table class="table"><thead><tr><th>#</th><th>CLUB</th><th>P</th><th>PTS</th></tr></thead><tbody>${a.map((x,i)=>`<tr><td>${i+1}</td><td>${x.club}</td><td>${x.p}</td><td>${x.pts}</td></tr>`).join("")}</tbody></table>`)}
+function world(){let continents=[...new Set(L.map(l=>l.continent))];let cont=window.worldCont||"Europe";return H("GLOBAL DATABASE","World & Leagues","First divisions across Europe and selected American leagues.")+`<div class="tabs">${continents.map(c=>`<button class="${c===cont?"active":""}" onclick="worldCont='${c}';render()">${c}</button>`).join("")}</div><div class="grid g3">${L.filter(l=>l.continent===cont).map(l=>`<div class="card"><div class="row"><span class="pill">${l.country}</span><span class="small muted">${l.teams.length} clubs</span></div><h3 style="font-size:15px;margin:9px 0">${leagueLabel(l)}</h3><div class="small muted">${l.teams.slice(0,5).join(" · ")} …</div><button style="margin-top:10px" onclick="browseLeague(${L.indexOf(l)})>View league</button></div>`).join("")}</div><div class="section"><h2>Start New Career</h2></div><div class="card"><p class="muted small">Choose a league and club. This will replace your current career.</p><div class="formrow"><select id="worldStartLeague" onchange="populateWorldStartClubs()">${L.map((l,i)=>`<option value="${i}">${leagueLabel(l)}</option>`).join("")}</select><select id="worldStartClub"></select><button class="primary" onclick="newCareerFromWorld()">Start New Career</button></div></div>`}
+function browseLeague(n){let l=L[Number(n)];modal(`<div class="row"><h2>${leagueLabel(l)}</h2><button onclick="closeModal()">✕</button></div><p class="muted">${l.country} (${countryCodes[l.country]||""}) · ${l.continent}</p><div class="clubgrid">${l.teams.map(t=>`<div class="clubtile"><b>${t}</b><small>Club strength: ${strength(t)}</small></div>`).join("")}</div>`)}
+function populateStartClubs(){let el=$("#startLeague");if(!el)return;let l=L[Number(el.value)];$("#startClub").innerHTML=l.teams.map(t=>`<option>${t}</option>`).join("")}
+function populateWorldStartClubs(){let el=$("#worldStartLeague");if(!el)return;let l=L[Number(el.value)];$("#worldStartClub").innerHTML=l.teams.map(t=>`<option>${t}</option>`).join("")}
+function newCareerFromWorld(){let c=$("#worldStartClub")?.value;let league=$("#worldStartLeague")?.value;if(!c||league==null)return;$("#startLeague").value=league;$("#startClub").value=c;newCareer()}
+function showCareerSetup(){let panel=$("#careerSetup");panel.style.display="block";$("#startCareerMenuBtn").style.display="none";$("#loadCareerMenuBtn").style.display="none";let sel=$("#startLeague");sel.innerHTML=L.map((l,i)=>`<option value="${i}">${leagueLabel(l)}</option>`).join("");populateStartClubs()}
+function hideCareerSetup(){let panel=$("#careerSetup");panel.style.display="none";$("#startCareerMenuBtn").style.display="flex";$("#loadCareerMenuBtn").style.display="flex"}
+function enterGame(){ $("#mainMenu").style.display="none";$("#gameApp").style.display="grid";render(); }
+function loadCareerFromMenu(){let raw=localStorage.getItem("tdSave03");if(!raw){toast("No saved career found.");return}loadGame();enterGame();toast("Career loaded successfully.")}
+function updateMenuSaveButton(){let b=$("#loadCareerMenuBtn");if(b){let has=!!localStorage.getItem("tdSave03");b.disabled=!has;b.querySelector("span").textContent=has?"LOAD CAREER":"LOAD CAREER · NO SAVE FOUND";}}
+
+async function newCareer(){let club=$("#startClub")?.value;if(!club)return;S.club=club;S.date=1;S.month=7;S.year=2026;S.budget=getClubBudget(club);S.startingBudget=S.budget;S.financeModelVersion=1;S.points=S.w=S.d=S.l=S.gf=S.ga=0;S.formation="4-3-3";S.mentality="Positive";S.page="home";toast("Loading real player database…");try{await loadRealPlayerDatabase()}catch(e){}build();enterGame();toast("New career started: "+club)}
+function inbox(){return H("COMMUNICATIONS","Inbox","Board, coaching staff, academy and club updates.")+`<div class="card">${S.messages.slice().reverse().map(m=>`<div style="padding:12px 3px;border-bottom:1px solid var(--line)"><span class="pill gold">CLUB MESSAGE</span><p>${m}</p><span class="small muted">Today · Club Office</span></div>`).join("")}</div>`}
+function board(){return H("OWNERSHIP","Board & Club Vision","Board confidence and long-term club objectives.")+`<div class="grid g2"><div class="card"><h3>Board Confidence</h3><div class="metric" style="color:var(--green)">78%</div><p class="muted small">The board is cautiously optimistic.</p></div><div class="card"><h3>Season Objectives</h3><p>• Finish in the top half.</p><p>• Develop academy players.</p><p>• Keep wage spending sustainable.</p></div><div class="card"><h3>Club details</h3><p><b>${S.club}</b></p><p class="muted">${S.league} · ${S.country}</p><p>Transfer budget: €${S.budget}m</p></div><div class="card"><h3>Manager profile</h3><p>Manager: You</p><p>Reputation: National</p><p>Preferred style: ${S.mentality}</p></div></div>`}
+function modal(html){$("#modalBox").innerHTML=html;$("#modal").style.display="flex"}function closeModal(){$("#modal").style.display="none"}
+function continueGame(){let f=nextFixture();if(f)openMatch(S.fixtures.indexOf(f));else toast("League season completed.")}
+function openNextMatch(){let f=nextFixture();if(!f)return toast("No upcoming fixture.");openMatch(S.fixtures.indexOf(f))}
+function openMatch(i){if(i===undefined)i=S.fixtures.findIndex(f=>!f.done);let f=S.fixtures[i];if(!f)return toast("Fixture not found.");S.matchIndex=i;S.page="match";renderMatch(f)}
+function matchGoals(){let f=S.fixtures[S.matchIndex],opp=f.home===S.club?f.away:f.home;let diff=avg()-strength(opp),att=S.mentality.includes("Attacking")?1.22:S.mentality==="Positive"?1.1:S.mentality==="Very Defensive"?.78:1;let own=Math.max(0,Math.round((1.15+diff*.025)*att*(.65+Math.random()*.8)));let theirs=Math.max(0,Math.round((1.1-diff*.018)*(.65+Math.random()*.8)));own=Math.min(6,own);theirs=Math.min(6,theirs);return f.home===S.club?[own,theirs]:[theirs,own]}
+let match={renderer:null,scene:null,camera:null,players:[],ball:null,raf:0,mode:"TV 3D",timer:null,finished:false};
+function renderMatch(f){$("#main").innerHTML=H("MATCHDAY","Match Centre",`Matchday ${Math.floor(S.matchIndex/Math.max(1,leagueFor(S.club).teams.length-1))+1} · ${S.league}`)+`<div class="matchhero"><div class="eyebrow">LEAGUE MATCH · LIVE COVERAGE</div><div class="grid g3" style="align-items:center"><div><b style="font-size:20px">${f.home}</b><div class="small muted">HOME</div></div><div><div class="matchscore" id="matchScore">0 - 0</div><div class="small muted" id="matchClock">KICK-OFF</div></div><div><b style="font-size:20px">${f.away}</b><div class="small muted">AWAY</div></div></div><div class="formrow" style="justify-content:center;margin-top:12px"><button class="primary" id="simulateBtn" onclick="simulateMatch()">SIMULATE MATCH</button><button id="watchBtn" onclick="watchMatch()">▶ WATCH MATCH</button></div></div><div class="section"><h2>Match Broadcast</h2><span class="pill" id="broadcastStatus">PRE-MATCH</span></div><div class="matchscreen" id="matchScreen"><div class="matchhud" id="matchHud">${f.home} 0 – 0 ${f.away} · 0'</div><div class="camera"><button class="active" onclick="setCamera('TV 3D')">TV 3D</button><button onclick="setCamera('2D')">2D</button><button onclick="setCamera('Random')">Random</button></div><canvas id="matchCanvas"></canvas><div class="event-scene" id="eventScene"><div class="scene-card"><div class="scene-type" id="sceneType">MATCH HIGHLIGHT</div><div class="scene-title" id="sceneTitle">BIG CHANCE!</div><div class="scene-detail" id="sceneDetail"></div><button class="scene-replay" id="sceneReplayBtn" onclick="playHighlight()">▶ WATCH 3D REPLAY</button></div></div></div><div class="row" style="margin-top:8px"><span class="small muted">Important events can be replayed in 3D.</span><button onclick="reopenLastHighlight()">↻ REPLAY LAST HIGHLIGHT</button></div><div class="section"><h2>Live Commentary</h2><span class="small muted">Match engine · 90 minutes</span></div><div class="commentary" id="comments"><p class="muted">The teams are ready. Choose Simulate Match or Watch Match.</p></div><div class="row" style="margin-top:12px"><button onclick="nav('tactics')">← Tactics</button><button onclick="nav('home')">Dashboard</button></div>`;initMatchScene()}
+function initMatchScene(){if(match.raf)cancelAnimationFrame(match.raf);if(match.renderer){match.renderer.dispose();match.renderer=null}let canvas=$("#matchCanvas");if(!canvas)return;match.mode="TV 3D";match.finished=false;match.scene=null;match.players=[];match.ball=null;
+if(!window.THREE){draw2D();return}
+let T=THREE;let scene=new T.Scene();scene.background=new T.Color(0x91bdd2);scene.fog=new T.Fog(0x91bdd2,45,100);let camera=new T.PerspectiveCamera(48,canvas.clientWidth/330,.1,160);let renderer=new T.WebGLRenderer({canvas,antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.setSize(canvas.clientWidth,330,false);renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;scene.add(new T.HemisphereLight(0xffffff,0x31553a,2));let sun=new T.DirectionalLight(0xffffff,2);sun.position.set(-15,30,15);sun.castShadow=true;scene.add(sun);
+// Full-size proportioned football pitch (105 x 68 represented as 68 x 44 units).
+let grass=new T.MeshStandardMaterial({color:0x236b3b,roughness:1});
+let stripeMats=[0x287a42,0x236f3d].map(c=>new T.MeshStandardMaterial({color:c,roughness:1}));
+let white=new T.MeshBasicMaterial({color:0xffffff});
+// Continuous grass apron fills every visible gap between the pitch, stands and stadium edge.
+let apronMat=new T.MeshStandardMaterial({color:0x286b3b,roughness:1});
+let apron=new T.Mesh(new T.PlaneGeometry(132,112),apronMat);
+apron.rotation.x=-Math.PI/2;apron.position.set(0,-.24,0);apron.receiveShadow=true;scene.add(apron);
+let ground=new T.Mesh(new T.PlaneGeometry(68,44),grass);
+ground.rotation.x=-Math.PI/2;ground.position.y=-.12;ground.receiveShadow=true;scene.add(ground);
+for(let i=0;i<10;i++){
+ let m=new T.Mesh(new T.PlaneGeometry(6.8,44),stripeMats[i%2]);
+ m.rotation.x=-Math.PI/2;m.position.set(-30.6+i*6.8,-.105,0);scene.add(m);
+}
+function ln(x1,z1,x2,z2,width=.12){
+ let dx=x2-x1,dz=z2-z1,o=new T.Mesh(new T.BoxGeometry(Math.hypot(dx,dz),.025,width),white);
+ o.position.set((x1+x2)/2,.018,(z1+z2)/2);o.rotation.y=-Math.atan2(dz,dx);scene.add(o);return o;
+}
+function rect(x1,z1,x2,z2,w=.12){
+ ln(x1,z1,x2,z1,w);ln(x2,z1,x2,z2,w);ln(x2,z2,x1,z2,w);ln(x1,z2,x1,z1,w);
+}
+rect(-34,-22,34,22,.14);
+ln(0,-22,0,22,.14);
+let circle=new T.Mesh(new T.RingGeometry(9.72,9.86,80),white);
+circle.rotation.x=-Math.PI/2;circle.position.y=.025;scene.add(circle);
+let spotMat=new T.MeshBasicMaterial({color:0xffffff});
+function spot(x,z){let m=new T.Mesh(new T.CircleGeometry(.18,16),spotMat);m.rotation.x=-Math.PI/2;m.position.set(x,.026,z);scene.add(m)}
+spot(0,0);
+for(let side of [-1,1]){
+ let x=side*34;
+ rect(side<0?-34:22.5,-9.15,side<0?-22.5:34,9.15,.13);
+ rect(side<0?-34:29.2,-4.05,side<0?-29.2:34,4.05,.13);
+ spot(side*26.5,0);
+ // Correct D-shaped penalty arc: only the part outside the penalty box is visible.
+ let arcPts=[];
+ let start=side<0?-Math.acos(4/9.15):Math.acos(-4/9.15);
+ let finish=side<0?Math.acos(4/9.15):2*Math.PI-Math.acos(-4/9.15);
+ for(let a=start;a<=finish+0.001;a+=(finish-start)/48){
+   let px=side*26.5+9.15*Math.cos(a),pz=9.15*Math.sin(a);
+   arcPts.push(new T.Vector3(px,.035,pz));
+ }
+ let arcLine=new T.Line(new T.BufferGeometry().setFromPoints(arcPts),new T.LineBasicMaterial({color:0xffffff}));
+ scene.add(arcLine);
+ // Goal frame and fine netting behind each goal.
+ let gx=side*34,back=side*37.1;
+ let postMat=new T.MeshStandardMaterial({color:0xf4f5f2,metalness:.25,roughness:.45});
+ for(let z of [-3.66,3.66]){
+   let post=new T.Mesh(new T.CylinderGeometry(.09,.09,2.44,10),postMat);
+   post.position.set(gx,1.22,z);scene.add(post);
+ }
+ let cross=new T.Mesh(new T.CylinderGeometry(.09,.09,7.32,10),postMat);
+ cross.rotation.x=Math.PI/2;cross.position.set(gx,2.44,0);scene.add(cross);
+ let netMat=new T.MeshBasicMaterial({color:0xe8eee9,wireframe:true,transparent:true,opacity:.28});
+ let net=new T.Mesh(new T.BoxGeometry(3.1,2.42,7.32),netMat);
+ net.position.set((gx+back)/2,1.21,0);scene.add(net);
+ // Corner quarter-circles.
+ for(let z of [-22,22]){
+   let corner=new T.Mesh(new T.RingGeometry(.75,.88,.08,20,0,Math.PI/2),white);
+   corner.rotation.x=-Math.PI/2;corner.position.set(x,.025,z);scene.add(corner);
+   let pole=new T.Mesh(new T.CylinderGeometry(.035,.035,1.35,8),postMat);
+   pole.position.set(x+(side<0?.18:-.18),.68,z+(z<0?.18:-.18));scene.add(pole);
+   let flag=new T.Mesh(new T.BufferGeometry(),new T.MeshBasicMaterial({color:0xf2d34c,side:T.DoubleSide}));
+   let verts=new Float32Array([0,1.25,0,.8,1.05,0,0,.86,0]);flag.geometry.setAttribute("position",new T.BufferAttribute(verts,3));flag.geometry.computeVertexNormals();flag.position.set(pole.position.x,.0,pole.position.z);scene.add(flag);
+ }
+}
+// Stadium architecture: open, continuous sloped stands rather than box-shaped buildings.
+let standConcrete=new T.MeshStandardMaterial({color:0x59636a,roughness:.94});
+let standEdge=new T.MeshStandardMaterial({color:0x303b42,roughness:.88});
+let seatBlue=new T.MeshStandardMaterial({color:0x174b75,roughness:.8});
+let seatLight=new T.MeshStandardMaterial({color:0x9baab1,roughness:.82});
+let seatRed=new T.MeshStandardMaterial({color:0x9c3038,roughness:.8});
+let roofMat=new T.MeshStandardMaterial({color:0x25333c,metalness:.32,roughness:.68});
+let railMat=new T.MeshStandardMaterial({color:0xc2cbd0,metalness:.65,roughness:.4});
+let crowdMats=[0x183e5b,0xe6e5df,0xa52c35,0xd3a33a,0x27734b,0x6e7480].map(c=>new T.MeshStandardMaterial({color:c,roughness:1}));
+function box(w,h,d,x,y,z,mat,cast=true){
+ let m=new T.Mesh(new T.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=cast;m.receiveShadow=true;scene.add(m);return m;
+}
+function makeLongStand(sign){
+ // Terrace slabs rise away from the touchline, producing a recognisable stadium bowl.
+ for(let r=0;r<12;r++){
+   let z=sign*(24.2+r*1.12),y=.48+r*.39;
+   box(73,.24,1.18,0,y,z,standConcrete);
+   for(let c=0;c<48;c++){
+     let x=-34.5+c*1.47;
+     let sm=(r+c)%13===0?seatRed:((r+c)%5===0?seatLight:seatBlue);
+     box(.72,.42,.42,x,y+.32,z,sm,false);
+     // Small seated silhouettes behind seat backs add scale without cluttering the pitch.
+     if((r*7+c*3)%4===0){
+       let person=new T.Mesh(new T.SphereGeometry(.13,7,6),crowdMats[(r+c)%crowdMats.length]);
+       person.position.set(x,y+.72,z-sign*.1);scene.add(person);
+     }
+   }
+ }
+ // Upper concourse fascia and slender roof canopy on columns.
+ box(74,.42,.65,0,5.45,sign*38.1,standEdge);
+ for(let x of [-35,0,35]){
+   let col=new T.Mesh(new T.CylinderGeometry(.16,.2,7.8,8),railMat);
+   col.position.set(x,4.1,sign*37.7);scene.add(col);
+ }
+ let roof=box(76,.42,7.5,0,8.05,sign*36.8,roofMat);
+ roof.rotation.x=sign*.075;
+ box(76,.18,.22,0,7.7,sign*33.1,railMat,false);
+}
+function makeEndStand(sign){
+ for(let r=0;r<10;r++){
+   let x=sign*(38.2+r*1.02),y=.48+r*.4;
+   box(1.08,.24,47,x,y,0,standConcrete);
+   for(let c=0;c<30;c++){
+     let z=-22+c*1.52,sm=(r+c)%15===0?seatRed:((r+c)%6===0?seatLight:seatBlue);
+     box(.4,.42,.72,x,y+.32,z,sm,false);
+     if((r*3+c)%4===0){
+       let person=new T.Mesh(new T.SphereGeometry(.13,7,6),crowdMats[(r+c+2)%crowdMats.length]);
+       person.position.set(x-sign*.12,y+.72,z);scene.add(person);
+     }
+   }
+ }
+ box(.65,.42,49,sign*48.1,5.25,0,standEdge);
+ for(let z of [-21,0,21]){
+   let col=new T.Mesh(new T.CylinderGeometry(.16,.2,7.5,8),railMat);
+   col.position.set(sign*47.5,4,z);scene.add(col);
+ }
+ let roof=box(7.2,.42,50,sign*46.8,7.9,0,roofMat);
+ roof.rotation.z=-sign*.07;
+}
+makeLongStand(-1);makeLongStand(1);
+makeEndStand(-1);makeEndStand(1);
+// Corner seating bridges connect the four stands into one continuous bowl.
+for(let sx of [-1,1])for(let sz of [-1,1]){
+ for(let r=0;r<7;r++){
+   let x=sx*(35.5+r*.9),z=sz*(23.5+r*.9),y=.45+r*.42;
+   let seat=box(1.25,.22,1.25,x,y,z,standConcrete);
+   let chair=box(.68,.4,.58,x,y+.28,z,seatBlue,false);
+ }
+}
+// Pitch-side LED advertising boards, team technical areas and dugouts.
+for(let sign of [-1,1]){
+ box(68,.55,.25,0,.32,sign*23.25,standEdge,false);
+ for(let i=0;i<17;i++)box(3.75,.34,.08,-32+i*4, .68,sign*23.1, i%3===0?seatRed:seatBlue,false);
+ // Team benches outside the touchline.
+ box(8,1.7,2.2,-7,1.05,sign*26.8,roofMat);
+ box(8,1.7,2.2,7,1.05,sign*26.8,roofMat);
+ for(let i=0;i<7;i++){
+   let chair=box(.72,.48,.62,-10+i*.95,.82,sign*26.35,seatLight,false);
+   chair.rotation.y=sign*.05;
+ }
+}
+for(let x of [-53,53])for(let z of [-39,39]){
+ let pole=new T.Mesh(new T.CylinderGeometry(.18,.28,22,8),roofMat);pole.position.set(x,10,z);scene.add(pole);
+ let lamp=new T.Mesh(new T.BoxGeometry(5,.5,2),new T.MeshStandardMaterial({color:0xffffff,emissive:0xddeeff,emissiveIntensity:1.4}));lamp.position.set(x,20,z);scene.add(lamp);
+ let light=new T.PointLight(0xddeeff,1.1,65);light.position.set(x,19,z);scene.add(light);
+}
+let blue=new T.MeshStandardMaterial({color:0x1678ed,roughness:.72}),red=new T.MeshStandardMaterial({color:0xe44c46,roughness:.72}),skin=new T.MeshStandardMaterial({color:0xc98f6b,roughness:.85}),black=new T.MeshStandardMaterial({color:0x18212a}),shortsBlue=new T.MeshStandardMaterial({color:0x102b55}),shortsRed=new T.MeshStandardMaterial({color:0x8d2028}),sockBlue=new T.MeshStandardMaterial({color:0x1678ed}),sockRed=new T.MeshStandardMaterial({color:0xe44c46}),bootMat=new T.MeshStandardMaterial({color:0x101419}),hairMat=new T.MeshStandardMaterial({color:0x33251e});
+function makePlayer(team,x,z,i){
+ let g=new T.Group(),limbs=[],shirt=team===0?blue:red,shorts=team===0?shortsBlue:shortsRed,socks=team===0?sockBlue:sockRed;
+ let skinTone=[0xc98f6b,0xe0b18d,0x986448,0xd5a17b][i%4];
+ let skinMat=new T.MeshStandardMaterial({color:skinTone,roughness:.92});
+ let eyeMat=new T.MeshBasicMaterial({color:0x171717});
+ let boot=new T.MeshStandardMaterial({color:0x111820,roughness:.62});
+ let trim=new T.MeshStandardMaterial({color:team===0?0xdce9f4:0xffe8e5,roughness:.8});
+ function part(geo,mat,px,py,pz,rz=0,rx=0){
+   let m=new T.Mesh(geo,mat);m.position.set(px,py,pz);m.rotation.set(rx,0,rz);
+   m.castShadow=true;m.receiveShadow=true;g.add(m);return m;
+ }
+ // Smooth, tapered torso and shoulders.
+ part(new T.CapsuleGeometry(.285,.43,6,12),shirt,0,1.28,0);
+ part(new T.SphereGeometry(.315,14,12),shirt,0,1.48,0);
+ part(new T.CylinderGeometry(.105,.12,.17,12),skinMat,0,1.69,0);
+ // Head, ears, nose, eyes and hair.
+ part(new T.SphereGeometry(.205,16,14),skinMat,0,1.91,0);
+ part(new T.SphereGeometry(.055,10,8),skinMat,-.205,1.92,0);
+ part(new T.SphereGeometry(.055,10,8),skinMat,.205,1.92,0);
+ part(new T.SphereGeometry(.043,10,8),skinMat,0,1.88,.195);
+ part(new T.SphereGeometry(.025,8,6),eyeMat,-.073,1.955,.177);
+ part(new T.SphereGeometry(.025,8,6),eyeMat,.073,1.955,.177);
+ part(new T.SphereGeometry(.211,16,10,0,Math.PI*2,0,Math.PI*.48),hairMat,0,2.005,-.012);
+ // Rounded shorts and natural leg segments.
+ part(new T.CylinderGeometry(.255,.29,.31,14),shorts,0,.82,0);
+ for(let side of [-1,1]){
+   let upper=part(new T.CapsuleGeometry(.105,.19,5,9),skinMat,side*.145,.59,0);
+   let lower=part(new T.CapsuleGeometry(.088,.28,5,9),socks,side*.15,.285,0);
+   let shoe=part(new T.SphereGeometry(1,12,8),boot,side*.15,.075,.095);
+   shoe.scale.set(.105,.065,.205);
+   limbs.push(upper,lower);
+   let upperArm=part(new T.CapsuleGeometry(.09,.23,5,9),shirt,side*.355,1.39,0,side*.16);
+   let forearm=part(new T.CapsuleGeometry(.072,.22,5,9),skinMat,side*.405,1.13,.018,side*.12);
+   let hand=part(new T.SphereGeometry(.078,10,8),skinMat,side*.43,.965,.025);
+   limbs.push(upperArm,forearm,hand);
+   part(new T.CylinderGeometry(.095,.095,.065,12),trim,side*.37,1.245,0,side*.16);
+ }
+ part(new T.TorusGeometry(.105,.025,6,16),trim,0,1.61,.015);
+ part(new T.CapsuleGeometry(.018,.39,4,7),trim,.19,1.29,.263);
+ let numberCanvas=document.createElement("canvas");numberCanvas.width=64;numberCanvas.height=64;
+ let nctx=numberCanvas.getContext("2d");nctx.clearRect(0,0,64,64);nctx.fillStyle="#ffffff";nctx.font="bold 42px Arial";nctx.textAlign="center";nctx.textBaseline="middle";nctx.fillText(String((i+1)%10||10),32,34);
+ let numberTex=new T.CanvasTexture(numberCanvas);
+ let number=new T.Mesh(new T.PlaneGeometry(.18,.22),new T.MeshBasicMaterial({map:numberTex,transparent:true,side:T.DoubleSide,depthWrite:false}));
+ number.position.set(0,1.31,.292);g.add(number);
+ g.position.set(x,0,z);scene.add(g);
+ return {g,team,i,x,z,tx:x,tz:z,limbs};
+}
+let formationsA=[[-26,0],[-20,-14],[-20,-5],[-20,5],[-20,14],[-10,-10],[-10,0],[-10,10],[0,-14],[0,0],[0,14]];
+let formationsB=[[26,0],[20,-14],[20,-5],[20,5],[20,14],[10,-10],[10,0],[10,10],[0,-14],[0,0],[0,14]];
+for(let i=0;i<11;i++){match.players.push(makePlayer(0,...formationsA[i],i));match.players.push(makePlayer(1,...formationsB[i],i))}
+let ball=new T.Mesh(new T.SphereGeometry(.42,18,14),new T.MeshStandardMaterial({color:0xffffff}));ball.position.set(0,.45,0);ball.castShadow=true;scene.add(ball);match.ball=ball;match.scene=scene;match.camera=camera;match.renderer=renderer;match.camAngles=[[-2.8,18,25],[0,42,0],[0,11,35],[2.8,18,-25]];
+function animate(){match.raf=requestAnimationFrame(animate);let w=canvas.clientWidth,h=330;if(renderer.domElement.width!==Math.floor(w*renderer.getPixelRatio()))renderer.setSize(w,h,false);if(match.mode==="2D"){renderer.clear();return}if(match.replaying){renderer.render(scene,camera);return}let mode=match.mode;if(mode==="Random")mode=match.randomMode||"TV 3D";if(mode==="TV 3D"){camera.position.set(0,39,54);camera.lookAt(0,2,0)}else if(mode==="High"){camera.position.set(0,70,0);camera.lookAt(0,0,0)}else if(mode==="End"){camera.position.set(-48,17,0);camera.lookAt(0,0,0)}else if(mode==="Low"){camera.position.set(0,18,43);camera.lookAt(0,1,0)}renderer.render(scene,camera)}
+animate();match.animate=animate;draw2D();}
+function draw2D(){let c=$("#matchCanvas");if(!c)return;let ctx=c.getContext("2d");let w=c.clientWidth||800,h=330;c.width=w*devicePixelRatio;c.height=h*devicePixelRatio;ctx.scale(devicePixelRatio,devicePixelRatio);ctx.fillStyle="#1b6c3d";ctx.fillRect(0,0,w,h);for(let i=0;i<10;i++){ctx.fillStyle=i%2?"#1c713f":"#227b45";ctx.fillRect(i*w/10,0,w/10,h)}ctx.strokeStyle="#fff";ctx.lineWidth=2;ctx.strokeRect(8,8,w-16,h-16);ctx.beginPath();ctx.moveTo(w/2,8);ctx.lineTo(w/2,h-8);ctx.stroke();ctx.beginPath();ctx.arc(w/2,h/2,45,0,Math.PI*2);ctx.stroke();let a=[[.08,.5],[.2,.25],[.2,.4],[.2,.6],[.2,.75],[.35,.3],[.35,.5],[.35,.7],[.45,.25],[.45,.5],[.45,.75]],b=a.map(([x,y])=>[1-x,y]);a.forEach((p,i)=>{ctx.fillStyle="#1684f4";ctx.beginPath();ctx.arc(p[0]*w,p[1]*h,7,0,7);ctx.fill();ctx.fillStyle="#e74c49";ctx.beginPath();ctx.arc(b[i][0]*w,b[i][1]*h,7,0,7);ctx.fill()});ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(w/2,h/2,5,0,7);ctx.fill()}
+function setCamera(mode){match.mode=mode;if(mode==="Random"){match.randomMode=["TV 3D","High","End","Low"][Math.floor(Math.random()*4)]}document.querySelectorAll(".camera button").forEach(b=>b.classList.toggle("active",b.textContent===mode));if(mode==="2D")draw2D();else if(match.renderer){match.renderer.render(match.scene,match.camera)}}
+function simulateMatch(){if(match.finished)return;let f=S.fixtures[S.matchIndex];let [h,a]=matchGoals();match.finished=true;finishFixture(f,h,a);$("#matchScore").textContent=h+" - "+a;$("#matchClock").textContent="FULL TIME · 90:00";$("#matchHud").textContent=`${f.home} ${h} – ${a} ${f.away} · 90'`;$("#broadcastStatus").textContent="FULL TIME";let c=$("#comments");let lines=makeCommentary(f,h,a);c.innerHTML=lines.map(x=>`<p class="${x.goal?"goal":""}"><b>${x.min}'</b> &nbsp; ${x.text}</p>`).join("")+`<p class="goal"><b>90' FULL TIME</b> &nbsp; ${f.home} ${h}–${a} ${f.away}. Final result confirmed.</p>`;c.scrollTop=c.scrollHeight;$("#simulateBtn").disabled=true;$("#watchBtn").disabled=true;let b=document.createElement("button");b.className="primary";b.style.marginTop="12px";b.textContent="CONTINUE";b.onclick=()=>{advanceDate();nav("home")};$("#main").appendChild(b)}
+function makeCommentary(f,h,a){
+ let out=[],goals=h+a,goalMins=[],used=new Set();
+ while(goalMins.length<goals){let m=5+Math.floor(Math.random()*82);if(!used.has(m)){used.add(m);goalMins.push(m)}}
+ goalMins.sort((x,y)=>x-y);let hc=0,ac=0;
+ goalMins.forEach(m=>{let home=hc<h;if(home)hc++;else ac++;out.push({min:m,type:"goal",team:home?f.home:f.away,text:`GOAL! ${home?f.home:f.away} score. The finish is clinical!`,goal:true,detail:`${home?f.home:f.away} find the net.`})});
+ let pool=[
+  {type:"chance",text:"A dangerous chance! The attacker breaks into the box.",title:"BIG CHANCE!",detail:"The defence is under pressure."},
+  {type:"shot",text:"A powerful shot from distance flies just wide.",title:"SHOT WIDE",detail:"The effort misses the target."},
+  {type:"save",text:"What a save! The goalkeeper keeps the score level.",title:"GREAT SAVE!",detail:"The goalkeeper reacts brilliantly."},
+  {type:"card",text:"The referee shows a yellow card after a late challenge.",title:"YELLOW CARD",detail:"A booking for a mistimed tackle."},
+  {type:"injury",text:"A player goes down injured and the medical team comes on.",title:"INJURY STOPPAGE",detail:"The player receives treatment on the pitch."},
+  {type:"chance",text:"A cross causes problems but nobody gets the final touch.",title:"DANGEROUS CROSS",detail:"A close call in the penalty area."},
+  {type:"shot",text:"The striker gets a shot away but sends it over the bar.",title:"SHOT OVER",detail:"A promising attack ends without a goal."}
+ ];
+ for(let m=7;m<87;m+=7){if(Math.random()<.58&&!used.has(m)){let e=pool[Math.floor(Math.random()*pool.length)];out.push({min:m,...e});used.add(m)}}
+ return out.sort((x,y)=>x.min-y.min);
+}
+function showMatchScene(e){let box=$("#eventScene");if(!box)return;match.currentEvent=e;let labels={goal:"GOAL REPLAY AVAILABLE",chance:"ATTACKING HIGHLIGHT",shot:"SHOT REPLAY",save:"GOALKEEPER SAVE",card:"DISCIPLINARY INCIDENT",injury:"INJURY INCIDENT"};$("#sceneType").textContent=labels[e.type]||"MATCH HIGHLIGHT";$("#sceneTitle").textContent=e.title||(e.goal?"GOAL!":"MATCH ACTION");$("#sceneDetail").textContent=e.detail||e.text;let rb=$("#sceneReplayBtn");if(rb)rb.style.display=match.renderer?"inline-block":"none";box.classList.remove("show");void box.offsetWidth;box.classList.add("show");clearTimeout(match.sceneTimer);match.sceneTimer=setTimeout(()=>box.classList.remove("show"),e.type==="goal"?5200:3600)}
+function reopenLastHighlight(){if(match.currentEvent)showMatchScene(match.currentEvent);else toast("No highlight available yet.")}
+function playHighlight(){let e=match.currentEvent;if(!e||!match.renderer||!match.players.length||!match.ball)return;clearTimeout(match.sceneTimer);$("#eventScene")?.classList.remove("show");if(match.replayRaf)cancelAnimationFrame(match.replayRaf);let homeTeam=e.team? (e.team===S.fixtures[S.matchIndex]?.home?0:1):(Math.random()<.5?0:1),sign=homeTeam===0?1:-1,attackers=match.players.filter(p=>p.team===homeTeam),defenders=match.players.filter(p=>p.team!==homeTeam),snap=match.players.map(p=>({p,x:p.g.position.x,z:p.g.position.z,rz:p.g.rotation.z,ry:p.g.rotation.y})),oldMode=match.mode,ballStart={x:-sign*7,z:(Math.random()-.5)*7},ballEnd={x:sign*(e.type==="goal"?35:e.type==="save"?31:28),z:(Math.random()-.5)*5};let striker=attackers[9]||attackers[10]||attackers[0],t0=performance.now(),duration=e.type==="goal"?2500:1900;let goalReplay=e.type==="goal";match.replaying=true;match.mode="TV 3D";function frame(now){let t=Math.min(1,(now-t0)/duration),ease=t*t*(3-2*t);striker.g.position.x=ballStart.x+(ballEnd.x-ballStart.x)*Math.min(1,t*1.08);striker.g.position.z=ballStart.z+(ballEnd.z-ballStart.z)*Math.min(1,t*1.08);striker.g.rotation.y=homeTeam===0?Math.PI/2:-Math.PI/2;match.ball.position.set(ballStart.x+(ballEnd.x-ballStart.x)*ease, .45+Math.sin(t*Math.PI)*1.7, ballStart.z+(ballEnd.z-ballStart.z)*ease);attackers.forEach((p,i)=>{if(p!==striker){p.g.position.x=snap[match.players.indexOf(p)].x+(ballEnd.x*.55-snap[match.players.indexOf(p)].x)*ease;p.g.position.z=snap[match.players.indexOf(p)].z+(i-5)*.5*ease}});defenders.slice(0,4).forEach((p,i)=>{let q=snap[match.players.indexOf(p)];p.g.position.x=q.x+(ballEnd.x*.78-q.x)*ease;p.g.position.z=q.z+(i-1.5)*1.5*ease});if(e.type==="injury"&&attackers[6])attackers[6].g.rotation.z=-.75*ease;if(e.type==="card"&&defenders[2])defenders[2].g.position.z+=Math.sin(t*Math.PI)*1.2;let cx=match.ball.position.x;match.camera.position.set(cx-sign*16,11,18);match.camera.lookAt(cx,1,0);match.renderer.render(match.scene,match.camera);if(t<1)match.replayRaf=requestAnimationFrame(frame);else{setTimeout(()=>{snap.forEach(q=>{q.p.g.position.set(q.x,0,q.z);q.p.g.rotation.z=q.rz;q.p.g.rotation.y=q.ry});match.ball.position.set(0,.45,0);match.replaying=false;match.mode=oldMode;match.camera.position.set(0,39,54);match.camera.lookAt(0,2,0);if(match.renderer)match.renderer.render(match.scene,match.camera)},850)}}match.replayRaf=requestAnimationFrame(frame)}
+function watchMatch(){if(match.finished)return;$("#broadcastStatus").textContent="LIVE";$("#simulateBtn").disabled=true;$("#watchBtn").disabled=true;let f=S.fixtures[S.matchIndex],[h,a]=matchGoals(),ev=makeCommentary(f,h,a),c=$("#comments"),idx=0,minute=0,liveHome=0,liveAway=0;match.timer=setInterval(()=>{minute+=3;$("#matchClock").textContent=minute+"'";if(match.mode!=="2D"&&match.players.length){let ball=match.ball,t=minute/90;ball.position.set(Math.sin(t*10)*17,.45,Math.cos(t*7)*10);match.players.forEach((p,i)=>{p.g.position.x=p.x+Math.sin(t*5+i)*1.7;p.g.position.z=p.z+Math.cos(t*4+i)*1.4;if(p.limbs)p.limbs.forEach((limb,j)=>{limb.rotation.z=Math.sin(t*10+i+j)*.11})})}while(idx<ev.length&&ev[idx].min<=minute){let e=ev[idx++],p=document.createElement("p");p.className=e.goal?"goal":"";p.innerHTML=`<b>${e.min}'</b> &nbsp; ${e.text}`;c.appendChild(p);showMatchScene(e);if(e.goal){if(e.text.includes(f.home))liveHome++;else liveAway++}c.scrollTop=c.scrollHeight}if(match.mode==="2D")draw2D();$("#matchScore").textContent=liveHome+" - "+liveAway;$("#matchHud").textContent=`${f.home} ${liveHome} – ${liveAway} ${f.away} · ${minute}'`;if(minute>=90){clearInterval(match.timer);match.finished=true;finishFixture(f,h,a);$("#matchScore").textContent=h+" - "+a;$("#matchClock").textContent="FULL TIME · 90:00";$("#matchHud").textContent=`${f.home} ${h} – ${a} ${f.away} · 90'`;$("#broadcastStatus").textContent="FULL TIME";let p=document.createElement("p");p.className="goal";p.innerHTML=`<b>90' FULL TIME</b> &nbsp; ${f.home} ${h}–${a} ${f.away}.`;c.appendChild(p);let b=document.createElement("button");b.className="primary";b.style.marginTop="12px";b.textContent="CONTINUE";b.onclick=()=>{advanceDate();nav("home")};$("#main").appendChild(b)}},550)}
+function finishFixture(f,h,a){f.done=true;f.score=h+" - "+a;let own=f.home===S.club?h:a,opp=f.home===S.club?a:h;S.gf+=own;S.ga+=opp;let row=S.table.find(x=>x.club===S.club),other=S.table.find(x=>x.club===(f.home===S.club?f.away:f.home));row.p++;row.gf+=own;row.ga+=opp;other.p++;other.gf+=opp;other.ga+=own;if(own>opp){S.w++;S.points+=3;row.w++;row.pts+=3;other.l++}else if(own===opp){S.d++;S.points++;row.d++;row.pts++;other.d++;other.pts++}else{S.l++;row.l++;other.w++;other.pts+=3}S.players.forEach(p=>{p.fitness=Math.max(50,p.fitness-6);p.apps++;if(p.pos==="ST"&&Math.random()<.2)p.goals++});S.messages.push(`Full time: ${f.home} ${h}–${a} ${f.away}.`)}
+function advanceDate(){
+ let previousMonth=S.month;
+ S.date+=7;
+ if(S.date>28){S.date=1;S.month++;if(S.month>12){S.month=1;S.year++}}
+ if(previousMonth===6&&S.month===7){
+   S.euroSeason=(S.euroSeason||2026)+1;
+   S.fixtures=roundRobin(leagueFor(S.club).teams).flat();
+   S.table=initTable();
+   S.points=S.w=S.d=S.l=S.gf=S.ga=0;
+   S.players.forEach(p=>{p.fitness=100;p.morale=Math.min(100,p.morale+5);p.apps=0;p.goals=0});
+   euroInit(true);
+   S.messages.push(`New season ${S.euroSeason}/${String(S.euroSeason+1).slice(-2)}: European places have been recalculated from domestic standings.`);
+ }
+}
+function saveGame(){try{localStorage.setItem("tdSave03",JSON.stringify(S));toast("Career saved in this browser.")}catch(e){toast("Save failed.")}}
+function loadGame(){try{let x=JSON.parse(localStorage.getItem("tdSave03"));if(x){S={...S,...x};if(!S.euroSeason)S.euroSeason=2026;if(!S.financeModelVersion){S.budget=getClubBudget(S.club);S.startingBudget=S.budget;S.financeModelVersion=1}toast("Save loaded.")}}catch(e){}}
+window.S=S;window.nav=nav;window.render=render;window.saveGame=saveGame;window.openMatch=openMatch;window.openNextMatch=openNextMatch;window.simulateMatch=simulateMatch;window.watchMatch=watchMatch;window.setCamera=setCamera;window.playHighlight=playHighlight;window.reopenLastHighlight=reopenLastHighlight;window.refreshRealSquad=refreshRealSquad;window.loadRealPlayerDatabase=loadRealPlayerDatabase;window.closeModal=closeModal;window.playerDetails=playerDetails;window.offerContract=offerContract;window.train=train;window.upgradeAcademy=upgradeAcademy;window.promote=promote;window.buyTarget=buyTarget;window.euroTable=euroTable;window.browseLeague=browseLeague;window.populateStartClubs=populateStartClubs;window.newCareer=newCareer;window.continueGame=continueGame;window.showCareerSetup=showCareerSetup;window.hideCareerSetup=hideCareerSetup;window.loadCareerFromMenu=loadCareerFromMenu;window.populateWorldStartClubs=populateWorldStartClubs;window.newCareerFromWorld=newCareerFromWorld;window.worldCont="Europe";
+build();loadGame();render();$("#gameApp").style.display="none";$("#mainMenu").style.display="flex";updateMenuSaveButton();window.S=S;
+</script>
+</body></html>
